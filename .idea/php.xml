@@ -20,12 +20,27 @@
       <phpstan_by_interpreter asDefaultInterpreter="true" interpreter_id="ffb4501c-ec9b-4150-9bd7-3af1a18b2bd0" timeout="60000" />
     </PhpStan_settings>
   </component>
+  <component name="PhpCodeSniffer">
+    <phpcs_settings>
+      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="04b2052c-5b85-4f4e-ae32-b5486ce637fd" timeout="30000" />
+    </phpcs_settings>
+  </component>
+  <component name="PhpStan">
+    <PhpStan_settings>
+      <phpstan_by_interpreter asDefaultInterpreter="true" interpreter_id="04b2052c-5b85-4f4e-ae32-b5486ce637fd" timeout="60000" />
+    </PhpStan_settings>
+  </component>
   <component name="PhpStanOptionsConfiguration">
     <option name="transferred" value="true" />
   </component>
   <component name="Psalm">
     <Psalm_settings>
       <psalm_fixer_by_interpreter asDefaultInterpreter="true" interpreter_id="ffb4501c-ec9b-4150-9bd7-3af1a18b2bd0" timeout="60000" />
+    </Psalm_settings>
+  </component>
+  <component name="Psalm">
+    <Psalm_settings>
+      <psalm_fixer_by_interpreter asDefaultInterpreter="true" interpreter_id="04b2052c-5b85-4f4e-ae32-b5486ce637fd" timeout="60000" />
     </Psalm_settings>
   </component>
   <component name="PsalmOptionsConfiguration">
