@@ -1,1 +1,65 @@
+:root {
+  /* Palette */
+  --color-50: #FFFCE6;
+  --color-100: #FFF7B8;
+  --color-200: #FFF18A;
+  --color-300: #FFEC5C;
+  --color-400: #FFE72E;
+  --color-500: #FFE300;
+  --color-600: #D1B900;
+  --color-700: #A39000;
+  --color-800: #756800;
+  --color-900: #473F00;
+  --color-950: #1A1700;
 
+  /* Light mode */
+  --bg-page: var(--color-50);
+  --bg-surface: var(--color-100);
+  --bg-subtle: var(--color-200);
+  --bg-input: var(--color-50);
+
+  --text-main: var(--color-950);
+  --text-muted: var(--color-800);
+
+  --primary: var(--color-500);
+  --primary-hover: var(--color-400);
+  --primary-active: var(--color-600);
+  --on-primary: var(--color-950);
+
+  --btn-bg: var(--color-200);
+  --btn-hover: var(--color-300);
+  --btn-text: var(--color-950);
+
+  --border-color: var(--color-700);
+  --focus-ring: var(--color-800);
+
+  /* Layout & typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --curtain-speed: 0.6s;
+}
+
+[data-theme="dark"] {
+  --bg-page: var(--color-950);
+  --bg-surface: var(--color-900);
+  --bg-subtle: var(--color-800);
+  --bg-input: var(--color-950);
+
+  --text-main: var(--color-50);
+  --text-muted: var(--color-200);
+
+  --primary: var(--color-500);
+  --primary-hover: var(--color-400);
+  --primary-active: var(--color-600);
+  --on-primary: var(--color-950);
+
+  --btn-bg: var(--color-800);
+  --btn-hover: var(--color-700);
+  --btn-text: var(--color-50);
+
+  --border-color: var(--color-700);
+  --focus-ring: var(--color-300);
+}

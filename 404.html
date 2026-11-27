@@ -1,25 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Sign in</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found - Grand Hotel</title>
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-<div class="div1">
-    <h1>sign in</h1>
-    <form>
-        <label for="id">Username or email</label>
-        <input id="id" placeholder="you@example.com">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">Grand Hotel</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li><a class="nav-link" href="login.html">Log In</a></li>
+          <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
+      </div>
+    </div>
+  </header>
 
-        <label for="passw">Password</label>
-        <input id="passw" type="password" placeholder="Your password">
+  <main class="main-center">
+    <section class="card auth-card" style="text-align: center;">
+      <span class="badge">404</span>
+      <h1 style="margin-top: 12px;">Page Not Found</h1>
+      <p class="text-muted" style="margin: 10px 0 20px;">
+        The page you are looking for does not exist or has been moved.
+      </p>
+      <div class="auth-actions">
+        <a href="index.html" class="btn btn-primary btn-block">Back to Home</a>
+        <a href="login.html" class="btn btn-block">Go to Log In</a>
+      </div>
+    </section>
+  </main>
 
-        <div class="forgotpass"><a href="">Forgot password?</a></div>
+  <footer class="footer">
+    <div class="container">Grand Hotel &copy; 2026</div>
+  </footer>
 
-        <button type="submit">Sign in</button>
-        <button type="button" >Don't have an account? Create one</button>
-    </form>
-</div>
+  <script src="js/main.js"></script>
 </body>
 </html>
