@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account - Grand Hotel</title>
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) { }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class=" navbar-inner">
+      <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li><a class="nav-link active" href="account.html">Account</a></li>
+          <li><a class="nav-link" href="admin.html">Admin</a></li>
+          <li><a class="nav-link" href="login.html">Log In</a></li>
+          <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>My Account</h1>
+          <p class="text-muted">Manage your profile and upcoming hotel stays.</p>
+        </div>
+        <a href="rooms.html" class="btn btn-primary">Book New Stay</a>
+      </div>
+
+      <div class="grid grid-2 section">
+        <section class="card">
+          <h2 style="margin-bottom: 16px;">Profile Details</h2>
+          <form class="form" data-demo-form="profile-notice">
+            <div class="field">
+              <label for="profile-name">Full Name</label>
+              <input class="input" id="profile-name" type="text" value="Alex Morgan" required>
+            </div>
+            <div class="field">
+              <label for="profile-email">Email</label>
+              <input class="input" id="profile-email" type="email" value="alex@example.com" required>
+            </div>
+            <div class="field">
+              <label for="profile-room">Preferred Room</label>
+              <select class="select" id="profile-room">
+                <option value="standard">Standard Room</option>
+                <option value="deluxe" selected>Deluxe Suite</option>
+                <option value="penthouse">Penthouse</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+          <div class="notice" id="profile-notice">Profile changes saved.</div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-bottom: 16px;">My Bookings</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Room</th>
+                  <th>Dates</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1024</td>
+                  <td>Deluxe Suite</td>
+                  <td>Dec 12 - Dec 14</td>
+                  <td><span class="badge">Confirmed</span></td>
+                  <td><button type="button" class="btn">Cancel</button></td>
+                </tr>
+                <tr>
+                  <td>#0981</td>
+                  <td>Standard Room</td>
+                  <td>Oct 03 - Oct 05</td>
+                  <td><span class="badge">Completed</span></td>
+                  <td><a href="rooms.html" class="btn">Rebook</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Grand Hotel &copy; 2026
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

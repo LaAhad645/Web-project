@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,26 +10,29 @@
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
       }
-    } catch (e) {}
+    } catch (e) { }
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
+
 <body>
   <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="brand" href="index.html">Grand Hotel</a>
+    <div class=" navbar-inner">
+      <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
           <li><a class="nav-link" href="index.html">Home</a></li>
           <li><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li><a class="nav-link" href="account.html">Account</a></li>
+          <li><a class="nav-link" href="admin.html">Admin</a></li>
           <li><a class="nav-link" href="login.html">Log In</a></li>
           <li><a class="nav-link" href="signup.html">Sign Up</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
+        <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
       </div>
     </div>
   </header>
@@ -48,9 +52,10 @@
   </main>
 
   <footer class="footer">
-    <div class="container">Grand Hotel &copy; 2026</div>
+    Grand Hotel &copy; 2026
   </footer>
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

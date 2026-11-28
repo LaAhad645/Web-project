@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Grand Hotel</title>
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) { }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class=" navbar-inner">
+      <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li><a class="nav-link" href="account.html">Account</a></li>
+          <li><a class="nav-link active" href="admin.html">Admin</a></li>
+          <li><a class="nav-link" href="login.html">Log In</a></li>
+          <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p class="text-muted">Manage hotel rooms, bookings, and registered guests.</p>
+        </div>
+        <span class="badge">Staff Panel</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="btn tab active" data-tab="overview">Overview</button>
+        <button type="button" class="btn tab" data-tab="rooms">Rooms</button>
+        <button type="button" class="btn tab" data-tab="bookings">Bookings</button>
+        <button type="button" class="btn tab" data-tab="users">Users</button>
+      </div>
+
+      <section class="tab-panel active" data-panel="overview">
+        <div class="grid grid-4 section">
+          <div class="card">
+            <p class="text-muted">Total Rooms</p>
+            <h2>24</h2>
+          </div>
+          <div class="card">
+            <p class="text-muted">Active Bookings</p>
+            <h2>16</h2>
+          </div>
+          <div class="card">
+            <p class="text-muted">Available Today</p>
+            <h2>8</h2>
+          </div>
+          <div class="card">
+            <p class="text-muted">Monthly Revenue</p>
+            <h2>$14,820</h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom: 12px;">Recent Activity</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 mins ago</td>
+                  <td>New booking #1024 for Deluxe Suite</td>
+                  <td><span class="badge">Confirmed</span></td>
+                </tr>
+                <tr>
+                  <td>1 hour ago</td>
+                  <td>Room 204 marked ready for check-in</td>
+                  <td><span class="badge">Available</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="rooms">
+        <div class="card">
+          <div class="page-header">
+            <h2>Rooms</h2>
+            <button type="button" class="btn btn-primary">Add Room</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Room #</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>101</td>
+                  <td>Standard Room</td>
+                  <td>$120</td>
+                  <td><span class="badge">Available</span></td>
+                  <td><button type="button" class="btn">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>204</td>
+                  <td>Deluxe Suite</td>
+                  <td>$220</td>
+                  <td><span class="badge">Occupied</span></td>
+                  <td><button type="button" class="btn">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>501</td>
+                  <td>Penthouse</td>
+                  <td>$400</td>
+                  <td><span class="badge">Available</span></td>
+                  <td><button type="button" class="btn">Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="bookings">
+        <div class="card">
+          <div class="page-header">
+            <h2>Bookings</h2>
+            <select class="select" aria-label="Filter bookings" style="max-width: 220px;">
+              <option value="all">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Guest</th>
+                  <th>Room</th>
+                  <th>Dates</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1024</td>
+                  <td>Alex Morgan</td>
+                  <td>Deluxe Suite</td>
+                  <td>Dec 12 - Dec 14</td>
+                  <td><span class="badge">Confirmed</span></td>
+                  <td><button type="button" class="btn">Cancel</button></td>
+                </tr>
+                <tr>
+                  <td>#1025</td>
+                  <td>Samira Lee</td>
+                  <td>Penthouse</td>
+                  <td>Dec 20 - Dec 23</td>
+                  <td><span class="badge">Pending</span></td>
+                  <td><button type="button" class="btn btn-primary">Approve</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="users">
+        <div class="card">
+          <h2 style="margin-bottom: 12px;">Users</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Alex Morgan</td>
+                  <td>alex@example.com</td>
+                  <td><span class="badge">Guest</span></td>
+                  <td><button type="button" class="btn">Remove</button></td>
+                </tr>
+                <tr>
+                  <td>Jordan Taylor</td>
+                  <td>admin@grandhotel.com</td>
+                  <td><span class="badge">Admin</span></td>
+                  <td><button type="button" class="btn">Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Grand Hotel &copy; 2026
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

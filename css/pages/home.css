@@ -1,1 +1,39 @@
+.hero {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 40px var(--space-lg);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
 
+.hero h1 {
+  font-size: 2.2rem;
+  margin: 12px 0;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto var(--space-lg);
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 8px 0;
+}

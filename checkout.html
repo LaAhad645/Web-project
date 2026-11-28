@@ -1,1 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Grand Hotel</title>
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class=" navbar-inner">
+            <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a class="nav-link" href="index.html">Home</a></li>
+                    <li><a class="nav-link" href="rooms.html">Rooms</a></li>
+                    <li><a class="nav-link" href="account.html">Account</a></li>
+                    <li><a class="nav-link" href="admin.html">Admin</a></li>
+                    <li><a class="nav-link" href="login.html">Log In</a></li>
+                    <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Checkout</h1>
+                    <p class="text-muted">Complete your reservation details below.</p>
+                </div>
+                <a href="rooms.html" class="btn">Back to Rooms</a>
+            </div>
+
+            <div class="grid grid-2">
+                <section class="card">
+                    <h2 style="margin-bottom: 16px;">Guest &amp; Payment Info</h2>
+                    <form class="form" data-demo-form="checkout-notice">
+                        <div class="field">
+                            <label for="guest-name">Full Name</label>
+                            <input class="input" id="guest-name" type="text" placeholder="Alex Morgan" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="guest-email">Email</label>
+                            <input class="input" id="guest-email" type="email" placeholder="alex@example.com" required>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="field">
+                                <label for="stay-in">Check-in</label>
+                                <input class="input" id="stay-in" type="date" required>
+                            </div>
+                            <div class="field">
+                                <label for="stay-out">Check-out</label>
+                                <input class="input" id="stay-out" type="date" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="room-choice">Room Selection</label>
+                            <select class="select" id="room-choice">
+                                <option value="standard">Standard Room ($120 / night)</option>
+                                <option value="deluxe" selected>Deluxe Suite ($220 / night)</option>
+                                <option value="family">Family Room ($260 / night)</option>
+                                <option value="penthouse">Penthouse ($400 / night)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="payment-method">Payment Method</label>
+                            <select class="select" id="payment-method">
+                                <option value="card">Credit / Debit Card</option>
+                                <option value="hotel">Pay at Hotel</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                    </form>
+
+                    <div class="notice" id="checkout-notice">
+                        Reservation request submitted! You can view it on your <a
+                            href="account.html"><strong>Account</strong></a> page.
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <span class="badge">Free Cancellation</span>
+                    <h2 style="margin: 12px 0;">Booking Summary</h2>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Room</th>
+                                    <td>Deluxe Suite</td>
+                                </tr>
+                                <tr>
+                                    <th>Nights</th>
+                                    <td>2 Nights</td>
+                                </tr>
+                                <tr>
+                                    <th>Rate</th>
+                                    <td>$220 x 2 = $440</td>
+                                </tr>
+                                <tr>
+                                    <th>Taxes &amp; Fees</th>
+                                    <td>$44</td>
+                                </tr>
+                                <tr>
+                                    <th>Total</th>
+                                    <td><strong>$484</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted" style="margin-top: 14px;">
+                        Need help? Contact the front desk anytime before check-in.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Grand Hotel &copy; 2026
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
