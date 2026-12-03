@@ -1,7 +1,13 @@
 /* Navbar */
 .navbar {
-  background-color: var(--bg-surface);
-  border-bottom: 2px solid var(--border-color);
+  direction: ltr;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* border-bottom: 2px solid var(--border-color); */
   padding: 12px 0;
 }
 
@@ -147,7 +153,7 @@ textarea:focus {
 .select,
 select {
   appearance: none;
-  padding-right: 36px;
+  padding-inline-end: 36px;
   cursor: pointer;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--text-main) 50%),
@@ -157,6 +163,13 @@ select {
     calc(100% - 13px) center;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
+}
+
+[dir="rtl"] .select,
+[dir="rtl"] select {
+  background-position:
+    13px center,
+    18px center;
 }
 
 /* Card */
@@ -173,23 +186,36 @@ select {
 }
 
 .main-auth {
+  direction: ltr;
   flex: 1;
   display: flex;
   align-items: stretch;
   justify-content: flex-start;
 }
 
+.main-auth--right {
+  justify-content: flex-end;
+}
+
 .main-auth .auth-card {
   width: 50%;
   max-width: none;
-  border-top: none;
-  border-bottom: none;
-  border-left: none;
+  border: none;
+  border-right: 2px solid var(--border-color);
   border-radius: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: var(--space-lg) 48px;
+}
+
+.main-auth--right .auth-card {
+  border-right: none;
+  border-left: 2px solid var(--border-color);
+}
+
+[dir="rtl"] .main-auth .auth-card {
+  direction: rtl;
 }
 
 .main-auth .auth-header,
@@ -201,8 +227,10 @@ select {
 }
 
 @media (max-width: 768px) {
-  .main-auth .auth-card {
+  .main-auth .auth-card,
+  .main-auth--right .auth-card {
     width: 100%;
+    border-left: none;
     border-right: none;
     padding: var(--space-lg);
   }
@@ -383,14 +411,17 @@ select {
 
 /* Footer */
 .footer {
-  background-color:
-    /*var(--bg-surface)*/
-    none;
+  background-color: var(--bg-surface);
   /* border-top: 2px solid var(--border-color); */
   padding: var(--space-md) 20px;
-  text-align: left;
+  text-align: start;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+  text-align: right;
 }
 
 /* Curtain Transition */
@@ -405,6 +436,14 @@ select {
   pointer-events: none;
   transform: translateX(-100%);
   transition: transform var(--curtain-speed) ease-in-out;
+}
+
+.curtain--left {
+  transform: translateX(-100%);
+}
+
+.curtain--right {
+  transform: translateX(100%);
 }
 
 .curtain.is-covering {

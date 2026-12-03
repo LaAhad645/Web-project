@@ -40,6 +40,7 @@
   --space-md: 16px;
   --space-lg: 24px;
   --curtain-speed: 0.6s;
+  --bg-nav: rgba(255, 247, 184, 0.75);
 }
 
 [data-theme="dark"] {
@@ -62,4 +63,5 @@
 
   --border-color: var(--color-700);
   --focus-ring: var(--color-300);
+  --bg-nav: rgba(71, 63, 0, 0.75);
 }

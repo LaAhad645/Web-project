@@ -1,10 +1,16 @@
+.page-main {
+  padding: 0;
+}
+
 .hero {
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-color);
-  border-radius: var(--radius);
-  padding: 40px var(--space-lg);
+  border: none;
+  border-bottom: none;
+  /*1px solid var(--border-color);*/
+  border-radius: 0;
+  padding: 215px 24px;
   text-align: center;
-  margin-bottom: var(--space-lg);
+  margin-bottom: 0;
 }
 
 .hero h1 {
@@ -25,6 +31,29 @@
   flex-wrap: wrap;
 }
 
+.section,
+.card.section {
+  background-color: var(--bg-surface);
+  /*transparent; */
+  border: none;
+  border-bottom: none;
+  /*1px solid var(--border-color); */
+  border-radius: 0;
+  padding: 48px 24px;
+  margin-bottom: 0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.grid .card {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px 0;
+}
+
 .search-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -36,4 +65,51 @@
   font-size: 1.25rem;
   font-weight: 700;
   margin: 8px 0;
+}
+
+/* Staggered page-load entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .badge,
+.hero h1,
+.hero p,
+.hero .hero-actions,
+.section,
+.grid .card {
+  opacity: 0;
+  animation: fadeUp 0.55s ease-out forwards;
+}
+
+.hero .badge { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero p { animation-delay: 0.25s; }
+.hero .hero-actions { animation-delay: 0.35s; }
+
+.section:nth-of-type(2) { animation-delay: 0.45s; }
+.section:nth-of-type(3) { animation-delay: 0.6s; }
+.section:nth-of-type(4) { animation-delay: 0.75s; }
+
+.grid .card:nth-child(1) { animation-delay: 0.55s; }
+.grid .card:nth-child(2) { animation-delay: 0.65s; }
+.grid .card:nth-child(3) { animation-delay: 0.75s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .badge,
+  .hero h1,
+  .hero p,
+  .hero .hero-actions,
+  .section,
+  .grid .card {
+    opacity: 1;
+    animation: none;
+  }
 }

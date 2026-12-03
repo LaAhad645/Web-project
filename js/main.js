@@ -1,11 +1,30 @@
 // Theme toggle (light / dark)
 const themeToggle = document.getElementById("theme-toggle");
 
+
+const sunIcon = `
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+  </svg>`;
+
+const moonIcon = `
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>`;
+
 function updateThemeButton() {
   if (!themeToggle) return;
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  themeToggle.innerHTML = isDark ? sunIcon : moonIcon;
+  const label = typeof window.t === "function"
+    ? window.t(isDark ? "theme.toLight" : "theme.toDark")
+    : (isDark ? "Light Mode" : "Dark Mode");
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
 }
+
+window.updateThemeButton = updateThemeButton;
 
 updateThemeButton();
 
@@ -16,7 +35,7 @@ if (themeToggle) {
     document.documentElement.setAttribute("data-theme", nextTheme);
     try {
       localStorage.setItem("theme", nextTheme);
-    } catch (e) {}
+    } catch (e) { }
     updateThemeButton();
   });
 }
@@ -61,10 +80,16 @@ if (roomModal) {
 
   openModalButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (modalTitle) modalTitle.textContent = btn.getAttribute("data-title") || "Room Details";
-      if (modalType) modalType.textContent = btn.getAttribute("data-type") || "Room";
-      if (modalPrice) modalPrice.textContent = btn.getAttribute("data-price") || "";
-      if (modalDesc) modalDesc.textContent = btn.getAttribute("data-desc") || "";
+      const translate = typeof window.t === "function" ? window.t : function (k) { return k; };
+      const titleKey = btn.getAttribute("data-title-key");
+      const typeKey = btn.getAttribute("data-type-key");
+      const priceKey = btn.getAttribute("data-price-key");
+      const descKey = btn.getAttribute("data-desc-key");
+
+      if (modalTitle) modalTitle.textContent = titleKey ? translate(titleKey) : (btn.getAttribute("data-title") || "Room Details");
+      if (modalType) modalType.textContent = typeKey ? translate(typeKey) : (btn.getAttribute("data-type") || "Room");
+      if (modalPrice) modalPrice.textContent = priceKey ? translate(priceKey) : (btn.getAttribute("data-price") || "");
+      if (modalDesc) modalDesc.textContent = descKey ? translate(descKey) : (btn.getAttribute("data-desc") || "");
       roomModal.classList.add("open");
     });
   });

@@ -4,11 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Account - Grand Hotel</title>
+  <title data-i18n="title.account">Account - Grand Hotel</title>
   <script>
     try {
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
+      }
+      if (localStorage.getItem("lang") === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
       }
     } catch (e) { }
   </script>
@@ -20,98 +24,98 @@
 <body>
   <header class="navbar">
     <div class=" navbar-inner">
-      <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+      <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="rooms.html">Rooms</a></li>
-          <li><a class="nav-link active" href="account.html">Account</a></li>
-          <li><a class="nav-link" href="admin.html">Admin</a></li>
-          <li><a class="nav-link" href="login.html">Log In</a></li>
-          <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
+          <li><a class="nav-link active" href="account.html" data-i18n="nav.account">Account</a></li>
+          <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
+          <li><a class="nav-link" href="login.html" data-i18n="nav.login">Log In</a></li>
+          <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+        <button type="button" class="btn" id="lang-toggle">العربية</button>
+        <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
       </div>
     </div>
   </header>
 
   <main class="page-main">
-    <div class="container">
       <div class="page-header">
         <div>
-          <h1>My Account</h1>
-          <p class="text-muted">Manage your profile and upcoming hotel stays.</p>
+          <h1 data-i18n="account.title">My Account</h1>
+          <p class="text-muted" data-i18n="account.subtitle">Manage your profile and upcoming hotel stays.</p>
         </div>
-        <a href="rooms.html" class="btn btn-primary">Book New Stay</a>
+        <a href="rooms.html" class="btn btn-primary" data-i18n="account.bookNew">Book New Stay</a>
       </div>
 
       <div class="grid grid-2 section">
         <section class="card">
-          <h2 style="margin-bottom: 16px;">Profile Details</h2>
+          <h2 style="margin-bottom: 16px;" data-i18n="account.profileTitle">Profile Details</h2>
           <form class="form" data-demo-form="profile-notice">
             <div class="field">
-              <label for="profile-name">Full Name</label>
+              <label for="profile-name" data-i18n="checkout.fullName">Full Name</label>
               <input class="input" id="profile-name" type="text" value="Alex Morgan" required>
             </div>
             <div class="field">
-              <label for="profile-email">Email</label>
+              <label for="profile-email" data-i18n="checkout.email">Email</label>
               <input class="input" id="profile-email" type="email" value="alex@example.com" required>
             </div>
             <div class="field">
-              <label for="profile-room">Preferred Room</label>
+              <label for="profile-room" data-i18n="signup.roomPrefLabel">Preferred Room</label>
               <select class="select" id="profile-room">
-                <option value="standard">Standard Room</option>
-                <option value="deluxe" selected>Deluxe Suite</option>
-                <option value="penthouse">Penthouse</option>
+                <option value="standard" data-i18n="room.standard">Standard Room</option>
+                <option value="deluxe" selected data-i18n="room.deluxe">Deluxe Suite</option>
+                <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-primary">Save Profile</button>
+            <button type="submit" class="btn btn-primary" data-i18n="account.saveProfile">Save Profile</button>
           </form>
-          <div class="notice" id="profile-notice">Profile changes saved.</div>
+          <div class="notice" id="profile-notice" data-i18n="account.savedNotice">Profile changes saved.</div>
         </section>
 
         <section class="card">
-          <h2 style="margin-bottom: 16px;">My Bookings</h2>
+          <h2 style="margin-bottom: 16px;" data-i18n="account.bookingsTitle">My Bookings</h2>
           <div class="table-wrap">
             <table class="table">
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Room</th>
-                  <th>Dates</th>
-                  <th>Status</th>
-                  <th>Action</th>
+                  <th data-i18n="account.colId">ID</th>
+                  <th data-i18n="account.colRoom">Room</th>
+                  <th data-i18n="account.colDates">Dates</th>
+                  <th data-i18n="account.colStatus">Status</th>
+                  <th data-i18n="account.colAction">Action</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>#1024</td>
-                  <td>Deluxe Suite</td>
+                  <td data-i18n="room.deluxe">Deluxe Suite</td>
                   <td>Dec 12 - Dec 14</td>
-                  <td><span class="badge">Confirmed</span></td>
-                  <td><button type="button" class="btn">Cancel</button></td>
+                  <td><span class="badge" data-i18n="account.statusConfirmed">Confirmed</span></td>
+                  <td><button type="button" class="btn" data-i18n="account.cancel">Cancel</button></td>
                 </tr>
                 <tr>
                   <td>#0981</td>
-                  <td>Standard Room</td>
+                  <td data-i18n="room.standard">Standard Room</td>
                   <td>Oct 03 - Oct 05</td>
-                  <td><span class="badge">Completed</span></td>
-                  <td><a href="rooms.html" class="btn">Rebook</a></td>
+                  <td><span class="badge" data-i18n="account.statusCompleted">Completed</span></td>
+                  <td><a href="rooms.html" class="btn" data-i18n="account.rebook">Rebook</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
       </div>
-    </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-i18n="footer.copy">
     Grand Hotel &copy; 2026
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 

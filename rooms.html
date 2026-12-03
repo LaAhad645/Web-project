@@ -4,11 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rooms - Grand Hotel</title>
+  <title data-i18n="title.rooms">Rooms - Grand Hotel</title>
   <script>
     try {
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
+      }
+      if (localStorage.getItem("lang") === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
       }
     } catch (e) { }
   </script>
@@ -20,59 +24,59 @@
 <body>
   <header class="navbar">
     <div class=" navbar-inner">
-      <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+      <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link active" href="rooms.html">Rooms</a></li>
-          <li><a class="nav-link" href="account.html">Account</a></li>
-          <li><a class="nav-link" href="admin.html">Admin</a></li>
-          <li><a class="nav-link" href="login.html">Log In</a></li>
-          <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a class="nav-link active" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
+          <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
+          <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
+          <li><a class="nav-link" href="login.html" data-i18n="nav.login">Log In</a></li>
+          <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+        <button type="button" class="btn" id="lang-toggle">العربية</button>
+        <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
       </div>
     </div>
   </header>
 
   <main class="page-main">
-    <div class="container">
       <div class="page-header">
         <div>
-          <h1>Our Rooms</h1>
-          <p class="text-muted">Choose a room that fits your stay.</p>
+          <h1 data-i18n="rooms.title">Our Rooms</h1>
+          <p class="text-muted" data-i18n="rooms.subtitle">Choose a room that fits your stay.</p>
         </div>
-        <a href="checkout.html" class="btn btn-primary">Quick Checkout</a>
+        <a href="checkout.html" class="btn btn-primary" data-i18n="rooms.quickCheckout">Quick Checkout</a>
       </div>
 
       <section class="card section">
         <div class="grid grid-3">
           <div class="field">
-            <label for="filter-type">Room Type</label>
+            <label for="filter-type" data-i18n="rooms.filterType">Room Type</label>
             <select class="select" id="filter-type">
-              <option value="all">All Types</option>
-              <option value="standard">Standard</option>
-              <option value="deluxe">Deluxe</option>
-              <option value="family">Family</option>
-              <option value="penthouse">Penthouse</option>
+              <option value="all" data-i18n="rooms.allTypes">All Types</option>
+              <option value="standard" data-i18n="rooms.typeStandard">Standard</option>
+              <option value="deluxe" data-i18n="rooms.typeDeluxe">Deluxe</option>
+              <option value="family" data-i18n="rooms.typeFamily">Family</option>
+              <option value="penthouse" data-i18n="rooms.typePenthouse">Penthouse</option>
             </select>
           </div>
           <div class="field">
-            <label for="filter-guests">Guests</label>
+            <label for="filter-guests" data-i18n="rooms.filterGuests">Guests</label>
             <select class="select" id="filter-guests">
-              <option value="any">Any Guests</option>
-              <option value="2">Up to 2 Guests</option>
-              <option value="4">Up to 4 Guests</option>
+              <option value="any" data-i18n="rooms.anyGuests">Any Guests</option>
+              <option value="2" data-i18n="rooms.upTo2">Up to 2 Guests</option>
+              <option value="4" data-i18n="rooms.upTo4">Up to 4 Guests</option>
             </select>
           </div>
           <div class="field">
-            <label for="sort-rooms">Sort By</label>
+            <label for="sort-rooms" data-i18n="rooms.sortBy">Sort By</label>
             <select class="select" id="sort-rooms">
-              <option value="recommended">Recommended</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
+              <option value="recommended" data-i18n="rooms.sortRecommended">Recommended</option>
+              <option value="price-low" data-i18n="rooms.sortLow">Price: Low to High</option>
+              <option value="price-high" data-i18n="rooms.sortHigh">Price: High to Low</option>
             </select>
           </div>
         </div>
@@ -80,66 +84,81 @@
 
       <section class="grid grid-2">
         <article class="card">
-          <span class="badge">Standard</span>
-          <h2 style="margin-top: 10px;">Standard Room</h2>
-          <p style="font-weight: 700; margin: 6px 0;">$120 / night</p>
-          <p class="text-muted">2 Guests &bull; Queen Bed &bull; Free Wi-Fi</p>
+          <span class="badge" data-i18n="rooms.typeStandard">Standard</span>
+          <h2 style="margin-top: 10px;" data-i18n="room.standard">Standard Room</h2>
+          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.standardPrice">$120 / night</p>
+          <p class="text-muted" data-i18n="rooms.standardMeta">2 Guests &bull; Queen Bed &bull; Free Wi-Fi</p>
           <div class="row-actions">
-            <button type="button" class="btn" data-open-modal data-title="Standard Room" data-type="Standard"
-              data-price="$120 / night"
-              data-desc="Cozy room with 1 Queen bed, work desk, flat-screen TV, air conditioning, and free Wi-Fi for up to 2 guests.">
+            <button type="button" class="btn" data-open-modal
+              data-title="Standard Room" data-title-key="room.standard"
+              data-type="Standard" data-type-key="rooms.typeStandard"
+              data-price="$120 / night" data-price-key="home.standardPrice"
+              data-desc="Cozy room with 1 Queen bed, work desk, flat-screen TV, air conditioning, and free Wi-Fi for up to 2 guests."
+              data-desc-key="rooms.standardLongDesc"
+              data-i18n="rooms.viewDetails">
               View Details
             </button>
-            <a href="checkout.html" class="btn btn-primary">Book Now</a>
+            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
           </div>
         </article>
 
         <article class="card">
-          <span class="badge">Suite</span>
-          <h2 style="margin-top: 10px;">Deluxe Suite</h2>
-          <p style="font-weight: 700; margin: 6px 0;">$220 / night</p>
-          <p class="text-muted">2 Guests &bull; King Bed &bull; Balcony &amp; Breakfast</p>
+          <span class="badge" data-i18n="home.badgeSuite">Suite</span>
+          <h2 style="margin-top: 10px;" data-i18n="room.deluxe">Deluxe Suite</h2>
+          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.deluxePrice">$220 / night</p>
+          <p class="text-muted" data-i18n="rooms.deluxeMeta">2 Guests &bull; King Bed &bull; Balcony &amp; Breakfast</p>
           <div class="row-actions">
-            <button type="button" class="btn" data-open-modal data-title="Deluxe Suite" data-type="Suite"
-              data-price="$220 / night"
-              data-desc="Spacious suite featuring a King bed, private balcony, seating lounge, mini-bar, and daily breakfast for 2.">
+            <button type="button" class="btn" data-open-modal
+              data-title="Deluxe Suite" data-title-key="room.deluxe"
+              data-type="Suite" data-type-key="home.badgeSuite"
+              data-price="$220 / night" data-price-key="home.deluxePrice"
+              data-desc="Spacious suite featuring a King bed, private balcony, seating lounge, mini-bar, and daily breakfast for 2."
+              data-desc-key="rooms.deluxeLongDesc"
+              data-i18n="rooms.viewDetails">
               View Details
             </button>
-            <a href="checkout.html" class="btn btn-primary">Book Now</a>
+            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
           </div>
         </article>
 
         <article class="card">
-          <span class="badge">Family</span>
-          <h2 style="margin-top: 10px;">Family Room</h2>
-          <p style="font-weight: 700; margin: 6px 0;">$260 / night</p>
-          <p class="text-muted">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+          <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+          <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+          <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+          <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
           <div class="row-actions">
-            <button type="button" class="btn" data-open-modal data-title="Family Room" data-type="Family"
-              data-price="$260 / night"
-              data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests.">
+            <button type="button" class="btn" data-open-modal
+              data-title="Family Room" data-title-key="room.family"
+              data-type="Family" data-type-key="rooms.typeFamily"
+              data-price="$260 / night" data-price-key="rooms.familyPrice"
+              data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+              data-desc-key="rooms.familyLongDesc"
+              data-i18n="rooms.viewDetails">
               View Details
             </button>
-            <a href="checkout.html" class="btn btn-primary">Book Now</a>
+            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
           </div>
         </article>
 
         <article class="card">
-          <span class="badge">Luxury</span>
-          <h2 style="margin-top: 10px;">Penthouse</h2>
-          <p style="font-weight: 700; margin: 6px 0;">$400 / night</p>
-          <p class="text-muted">4 Guests &bull; 2 Bedrooms &bull; Rooftop Terrace</p>
+          <span class="badge" data-i18n="home.badgeLuxury">Luxury</span>
+          <h2 style="margin-top: 10px;" data-i18n="room.penthouse">Penthouse</h2>
+          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.penthousePrice">$400 / night</p>
+          <p class="text-muted" data-i18n="rooms.penthouseMeta">4 Guests &bull; 2 Bedrooms &bull; Rooftop Terrace</p>
           <div class="row-actions">
-            <button type="button" class="btn" data-open-modal data-title="Penthouse" data-type="Luxury"
-              data-price="$400 / night"
-              data-desc="Top-floor penthouse with 2 bedrooms, private rooftop terrace, panoramic city views, and priority concierge service.">
+            <button type="button" class="btn" data-open-modal
+              data-title="Penthouse" data-title-key="room.penthouse"
+              data-type="Luxury" data-type-key="home.badgeLuxury"
+              data-price="$400 / night" data-price-key="home.penthousePrice"
+              data-desc="Top-floor penthouse with 2 bedrooms, private rooftop terrace, panoramic city views, and priority concierge service."
+              data-desc-key="rooms.penthouseLongDesc"
+              data-i18n="rooms.viewDetails">
               View Details
             </button>
-            <a href="checkout.html" class="btn btn-primary">Book Now</a>
+            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
           </div>
         </article>
       </section>
-    </div>
   </main>
 
   <div class="modal" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="modal-room-title">
@@ -149,21 +168,22 @@
           <span class="badge" id="modal-room-type">Room</span>
           <h2 id="modal-room-title" style="margin-top: 8px;">Room Details</h2>
         </div>
-        <button type="button" class="btn" data-close-modal>Close</button>
+        <button type="button" class="btn" data-close-modal data-i18n="rooms.modalClose">Close</button>
       </div>
       <p id="modal-room-price" style="font-weight: 700; margin-bottom: 10px;"></p>
       <p id="modal-room-desc" class="text-muted"></p>
       <div class="modal-actions">
-        <button type="button" class="btn" data-close-modal>Cancel</button>
-        <a href="checkout.html" class="btn btn-primary">Book This Room</a>
+        <button type="button" class="btn" data-close-modal data-i18n="rooms.modalCancel">Cancel</button>
+        <a href="checkout.html" class="btn btn-primary" data-i18n="rooms.modalBook">Book This Room</a>
       </div>
     </div>
   </div>
 
-  <footer class="footer">
+  <footer class="footer" data-i18n="footer.copy">
     Grand Hotel &copy; 2026
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 

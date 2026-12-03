@@ -4,11 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Hotel - Home</title>
+    <title data-i18n="title.home">Grand Hotel - Home</title>
     <script>
         try {
             if (localStorage.getItem("theme") === "dark") {
                 document.documentElement.setAttribute("data-theme", "dark");
+            }
+            if (localStorage.getItem("lang") === "ar") {
+                document.documentElement.lang = "ar";
+                document.documentElement.dir = "rtl";
             }
         } catch (e) { }
     </script>
@@ -21,134 +25,144 @@
 <body>
     <header class="navbar">
         <div class=" navbar-inner">
-            <a class="brand" style="margin-left: 20px;" href="index.html">Grand Hotel</a>
+            <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
             <nav aria-label="Main navigation">
                 <ul class="nav-links">
-                    <li><a class="nav-link active" href="index.html">Home</a></li>
-                    <li><a class="nav-link" href="rooms.html">Rooms</a></li>
-                    <li><a class="nav-link" href="account.html">Account</a></li>
-                    <li><a class="nav-link" href="admin.html">Admin</a></li>
-                    <li><a class="nav-link" href="login.html">Log In</a></li>
-                    <li><a class="nav-link" href="signup.html">Sign Up</a></li>
+                    <!-- <li><a class="nav-link active" href="index.html" data-i18n="nav.home">Home</a></li> -->
+                    <!-- <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
+                    <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
+                    <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li> -->
+
+
+
+                    <!-- <div class="nav-actions"> -->
+                    <li><a class="btn btn-primary" href="login.html" data-i18n="nav.login">Log In</a></li>
+                    <li><a class="btn btn-primary" href="signup.html" data-i18n="nav.signup">Sign Up</a></li>
+                    <button type="button" class="btn" id="lang-toggle">العربية</button>
+                    <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark
+                        Mode</button>
+                    <!-- </div> -->
                 </ul>
             </nav>
-            <div class="nav-actions">
-                <button type="button" style="margin-right: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
-            </div>
         </div>
     </header>
 
     <main class="page-main">
-        <div class="container">
-            <section class="hero">
-                <span class="badge">Open for 2026 Bookings</span>
-                <h1>Welcome to Grand Hotel</h1>
-                <p>Simple comfort, warm service, and modern rooms in the heart of the city. Book your stay in minutes.
-                </p>
-                <div class="hero-actions">
-                    <a href="rooms.html" class="btn btn-primary">Browse Rooms</a>
-                    <a href="login.html" class="btn">Sign In</a>
+        <section class="hero">
+            <span class="badge" data-i18n="home.badge">Open for 2026 Bookings</span>
+            <h1 data-i18n="home.heroTitle">Welcome to Grand Hotel</h1>
+            <p data-i18n="home.heroSubtitle">Simple comfort, warm service, and modern rooms in the heart of the city.
+                Book your stay in minutes.
+            </p>
+            <div class="hero-actions">
+                <a href="rooms.html" class="btn btn-primary" data-i18n="home.browseRooms">Browse Rooms</a>
+            </div>
+        </section>
+
+        <!-- <section class="card section">
+            <h2 style="margin-bottom: 12px;" data-i18n="home.checkAvail">Check Availability</h2>
+            <form class="search-form" action="rooms.html" method="get">
+                <div class="field">
+                    <label for="checkin" data-i18n="home.checkin">Check-in</label>
+                    <input class="input" id="checkin" name="checkin" type="date">
                 </div>
-            </section>
-
-            <section class="card section">
-                <h2 style="margin-bottom: 12px;">Check Availability</h2>
-                <form class="search-form" action="rooms.html" method="get">
-                    <div class="field">
-                        <label for="checkin">Check-in</label>
-                        <input class="input" id="checkin" name="checkin" type="date">
-                    </div>
-                    <div class="field">
-                        <label for="checkout">Check-out</label>
-                        <input class="input" id="checkout" name="checkout" type="date">
-                    </div>
-                    <div class="field">
-                        <label for="guests">Guests</label>
-                        <select class="select" id="guests" name="guests">
-                            <option value="1">1 Guest</option>
-                            <option value="2" selected>2 Guests</option>
-                            <option value="3">3 Guests</option>
-                            <option value="4">4 Guests</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="type">Room Type</label>
-                        <select class="select" id="type" name="type">
-                            <option value="all">All Rooms</option>
-                            <option value="standard">Standard Room</option>
-                            <option value="deluxe">Deluxe Suite</option>
-                            <option value="penthouse">Penthouse</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Search Rooms</button>
-                </form>
-            </section>
-
-            <section class="section">
-                <div class="page-header">
-                    <h2>Featured Rooms</h2>
-                    <a href="rooms.html" class="btn">View All Rooms</a>
+                <div class="field">
+                    <label for="checkout" data-i18n="home.checkout">Check-out</label>
+                    <input class="input" id="checkout" name="checkout" type="date">
                 </div>
-                <div class="grid grid-3">
-                    <article class="card">
-                        <span class="badge">Popular</span>
-                        <h3 style="margin-top: 10px;">Standard Room</h3>
-                        <p class="price">$120 / night</p>
-                        <p class="text-muted">Queen bed, free Wi-Fi, desk, and city view for up to 2 guests.</p>
-                        <div class="row-actions">
-                            <a href="checkout.html" class="btn btn-primary">Book Now</a>
-                            <a href="rooms.html" class="btn">Details</a>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <span class="badge">Suite</span>
-                        <h3 style="margin-top: 10px;">Deluxe Suite</h3>
-                        <p class="price">$220 / night</p>
-                        <p class="text-muted">King bed, private lounge area, balcony, and breakfast included.</p>
-                        <div class="row-actions">
-                            <a href="checkout.html" class="btn btn-primary">Book Now</a>
-                            <a href="rooms.html" class="btn">Details</a>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <span class="badge">Luxury</span>
-                        <h3 style="margin-top: 10px;">Penthouse</h3>
-                        <p class="price">$400 / night</p>
-                        <p class="text-muted">Top-floor panoramic suite, 2 bedrooms, terrace, and VIP check-in.</p>
-                        <div class="row-actions">
-                            <a href="checkout.html" class="btn btn-primary">Book Now</a>
-                            <a href="rooms.html" class="btn">Details</a>
-                        </div>
-                    </article>
+                <div class="field">
+                    <label for="guests" data-i18n="home.guests">Guests</label>
+                    <select class="select" id="guests" name="guests">
+                        <option value="1" data-i18n="home.guest1">1 Guest</option>
+                        <option value="2" selected data-i18n="home.guest2">2 Guests</option>
+                        <option value="3" data-i18n="home.guest3">3 Guests</option>
+                        <option value="4" data-i18n="home.guest4">4 Guests</option>
+                    </select>
                 </div>
-            </section>
-
-            <section class="section">
-                <h2 style="margin-bottom: 12px;">Hotel Amenities</h2>
-                <div class="grid grid-3">
-                    <div class="card">
-                        <h3>High-Speed Wi-Fi</h3>
-                        <p class="text-muted">Complimentary wireless internet across all rooms and lobby areas.</p>
-                    </div>
-                    <div class="card">
-                        <h3>24/7 Room Service</h3>
-                        <p class="text-muted">Order fresh meals, coffee, and snacks anytime day or night.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Rooftop Pool &amp; Gym</h3>
-                        <p class="text-muted">Free access to our heated rooftop pool and fitness center.</p>
-                    </div>
+                <div class="field">
+                    <label for="type" data-i18n="home.roomType">Room Type</label>
+                    <select class="select" id="type" name="type">
+                        <option value="all" data-i18n="home.allRooms">All Rooms</option>
+                        <option value="standard" data-i18n="room.standard">Standard Room</option>
+                        <option value="deluxe" data-i18n="room.deluxe">Deluxe Suite</option>
+                        <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
+                    </select>
                 </div>
-            </section>
-        </div>
+                <button type="submit" class="btn btn-primary" data-i18n="home.searchRooms">Search Rooms</button>
+            </form>
+        </section> -->
+
+        <section class="section">
+            <div class="page-header">
+                <h2 data-i18n="home.featuredRooms">Featured Rooms</h2>
+                <a href="rooms.html" class="btn" data-i18n="home.viewAllRooms">View All Rooms</a>
+            </div>
+            <div class="grid grid-3">
+                <article class="card">
+                    <span class="badge" data-i18n="home.badgePopular">Popular</span>
+                    <h3 style="margin-top: 10px;" data-i18n="room.standard">Standard Room</h3>
+                    <p class="price" data-i18n="home.standardPrice">$120 / night</p>
+                    <p class="text-muted" data-i18n="home.standardDesc">Queen bed, free Wi-Fi, desk, and city view for
+                        up to 2 guests.</p>
+                    <div class="row-actions">
+                        <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                        <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge" data-i18n="home.badgeSuite">Suite</span>
+                    <h3 style="margin-top: 10px;" data-i18n="room.deluxe">Deluxe Suite</h3>
+                    <p class="price" data-i18n="home.deluxePrice">$220 / night</p>
+                    <p class="text-muted" data-i18n="home.deluxeDesc">King bed, private lounge area, balcony, and
+                        breakfast included.</p>
+                    <div class="row-actions">
+                        <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                        <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge" data-i18n="home.badgeLuxury">Luxury</span>
+                    <h3 style="margin-top: 10px;" data-i18n="room.penthouse">Penthouse</h3>
+                    <p class="price" data-i18n="home.penthousePrice">$400 / night</p>
+                    <p class="text-muted" data-i18n="home.penthouseDesc">Top-floor panoramic suite, 2 bedrooms, terrace,
+                        and VIP check-in.</p>
+                    <div class="row-actions">
+                        <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                        <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 style="margin-bottom: 12px;" data-i18n="home.amenitiesTitle">Hotel Amenities</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <h3 data-i18n="home.wifiTitle">High-Speed Wi-Fi</h3>
+                    <p class="text-muted" data-i18n="home.wifiDesc">Complimentary wireless internet across all rooms and
+                        lobby areas.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="home.serviceTitle">24/7 Room Service</h3>
+                    <p class="text-muted" data-i18n="home.serviceDesc">Order fresh meals, coffee, and snacks anytime day
+                        or night.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="home.poolTitle">Rooftop Pool &amp; Gym</h3>
+                    <p class="text-muted" data-i18n="home.poolDesc">Free access to our heated rooftop pool and fitness
+                        center.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" data-i18n="footer.copy">
         Grand Hotel &copy; 2026
     </footer>
 
+    <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
 </body>
 
