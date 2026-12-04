@@ -27,12 +27,12 @@
       <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link active" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
           <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
           <li><a class="nav-link" href="login.html" data-i18n="nav.login">Log In</a></li>
-          <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li>
+          <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li> -->
         </ul>
       </nav>
       <div class="nav-actions">
@@ -43,122 +43,387 @@
   </header>
 
   <main class="page-main">
-      <div class="page-header">
-        <div>
-          <h1 data-i18n="rooms.title">Our Rooms</h1>
-          <p class="text-muted" data-i18n="rooms.subtitle">Choose a room that fits your stay.</p>
+    <!-- <div class="page-header"> -->
+    <div>
+      <h1 data-i18n="rooms.title" style="text-align: center;">Our Rooms</h1>
+      <p class="text-muted" data-i18n="rooms.subtitle" style="text-align: center;">Choose a room that fits your stay.
+      </p>
+    </div>
+    <!-- <a href="checkout.html" class="btn btn-primary" data-i18n="rooms.quickCheckout">Quick Checkout</a> -->
+    <!-- </div> -->
+
+    <section class="card section" style="margin-inline:auto; margin-top: 20px;  width:90%">
+      <div class="grid grid-3">
+        <div class="field">
+          <label for="filter-type" data-i18n="rooms.filterType">Room Type</label>
+          <select class="select" id="filter-type">
+            <option value="all" data-i18n="rooms.allTypes">All Types</option>
+            <option value="standard" data-i18n="rooms.typeStandard">Standard</option>
+            <option value="deluxe" data-i18n="rooms.typeDeluxe">Deluxe</option>
+            <option value="family" data-i18n="rooms.typeFamily">Family</option>
+            <option value="penthouse" data-i18n="rooms.typePenthouse">Penthouse</option>
+          </select>
         </div>
-        <a href="checkout.html" class="btn btn-primary" data-i18n="rooms.quickCheckout">Quick Checkout</a>
+        <div class="field">
+          <label for="filter-guests" data-i18n="rooms.filterGuests">Guests</label>
+          <select class="select" id="filter-guests">
+            <option value="any" data-i18n="rooms.anyGuests">Any Guests</option>
+            <option value="2" data-i18n="rooms.upTo2">Up to 2 Guests</option>
+            <option value="4" data-i18n="rooms.upTo4">Up to 4 Guests</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-rooms" data-i18n="rooms.sortBy">Sort By</label>
+          <select class="select" id="sort-rooms">
+            <option value="recommended" data-i18n="rooms.sortRecommended">Recommended</option>
+            <option value="price-low" data-i18n="rooms.sortLow">Price: Low to High</option>
+            <option value="price-high" data-i18n="rooms.sortHigh">Price: High to Low</option>
+          </select>
+        </div>
       </div>
+    </section>
 
-      <section class="card section">
-        <div class="grid grid-3">
-          <div class="field">
-            <label for="filter-type" data-i18n="rooms.filterType">Room Type</label>
-            <select class="select" id="filter-type">
-              <option value="all" data-i18n="rooms.allTypes">All Types</option>
-              <option value="standard" data-i18n="rooms.typeStandard">Standard</option>
-              <option value="deluxe" data-i18n="rooms.typeDeluxe">Deluxe</option>
-              <option value="family" data-i18n="rooms.typeFamily">Family</option>
-              <option value="penthouse" data-i18n="rooms.typePenthouse">Penthouse</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filter-guests" data-i18n="rooms.filterGuests">Guests</label>
-            <select class="select" id="filter-guests">
-              <option value="any" data-i18n="rooms.anyGuests">Any Guests</option>
-              <option value="2" data-i18n="rooms.upTo2">Up to 2 Guests</option>
-              <option value="4" data-i18n="rooms.upTo4">Up to 4 Guests</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sort-rooms" data-i18n="rooms.sortBy">Sort By</label>
-            <select class="select" id="sort-rooms">
-              <option value="recommended" data-i18n="rooms.sortRecommended">Recommended</option>
-              <option value="price-low" data-i18n="rooms.sortLow">Price: Low to High</option>
-              <option value="price-high" data-i18n="rooms.sortHigh">Price: High to Low</option>
-            </select>
-          </div>
+    <section class="grid grid-2">
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeStandard">Standard</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.standard">Standard Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.standardPrice">$120 / night</p>
+        <p class="text-muted" data-i18n="rooms.standardMeta">2 Guests &bull; Queen Bed &bull; Free Wi-Fi</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Standard Room" data-title-key="room.standard"
+            data-type="Standard" data-type-key="rooms.typeStandard" data-price="$120 / night"
+            data-price-key="home.standardPrice"
+            data-desc="Cozy room with 1 Queen bed, work desk, flat-screen TV, air conditioning, and free Wi-Fi for up to 2 guests."
+            data-desc-key="rooms.standardLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
         </div>
-      </section>
+      </article>
 
-      <section class="grid grid-2">
-        <article class="card">
-          <span class="badge" data-i18n="rooms.typeStandard">Standard</span>
-          <h2 style="margin-top: 10px;" data-i18n="room.standard">Standard Room</h2>
-          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.standardPrice">$120 / night</p>
-          <p class="text-muted" data-i18n="rooms.standardMeta">2 Guests &bull; Queen Bed &bull; Free Wi-Fi</p>
-          <div class="row-actions">
-            <button type="button" class="btn" data-open-modal
-              data-title="Standard Room" data-title-key="room.standard"
-              data-type="Standard" data-type-key="rooms.typeStandard"
-              data-price="$120 / night" data-price-key="home.standardPrice"
-              data-desc="Cozy room with 1 Queen bed, work desk, flat-screen TV, air conditioning, and free Wi-Fi for up to 2 guests."
-              data-desc-key="rooms.standardLongDesc"
-              data-i18n="rooms.viewDetails">
-              View Details
-            </button>
-            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-          </div>
-        </article>
+      <article class="card">
+        <span class="badge" data-i18n="home.badgeSuite">Suite</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.deluxe">Deluxe Suite</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.deluxePrice">$220 / night</p>
+        <p class="text-muted" data-i18n="rooms.deluxeMeta">2 Guests &bull; King Bed &bull; Balcony &amp; Breakfast</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Deluxe Suite" data-title-key="room.deluxe"
+            data-type="Suite" data-type-key="home.badgeSuite" data-price="$220 / night"
+            data-price-key="home.deluxePrice"
+            data-desc="Spacious suite featuring a King bed, private balcony, seating lounge, mini-bar, and daily breakfast for 2."
+            data-desc-key="rooms.deluxeLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
 
-        <article class="card">
-          <span class="badge" data-i18n="home.badgeSuite">Suite</span>
-          <h2 style="margin-top: 10px;" data-i18n="room.deluxe">Deluxe Suite</h2>
-          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.deluxePrice">$220 / night</p>
-          <p class="text-muted" data-i18n="rooms.deluxeMeta">2 Guests &bull; King Bed &bull; Balcony &amp; Breakfast</p>
-          <div class="row-actions">
-            <button type="button" class="btn" data-open-modal
-              data-title="Deluxe Suite" data-title-key="room.deluxe"
-              data-type="Suite" data-type-key="home.badgeSuite"
-              data-price="$220 / night" data-price-key="home.deluxePrice"
-              data-desc="Spacious suite featuring a King bed, private balcony, seating lounge, mini-bar, and daily breakfast for 2."
-              data-desc-key="rooms.deluxeLongDesc"
-              data-i18n="rooms.viewDetails">
-              View Details
-            </button>
-            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-          </div>
-        </article>
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
 
-        <article class="card">
-          <span class="badge" data-i18n="rooms.typeFamily">Family</span>
-          <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
-          <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
-          <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
-          <div class="row-actions">
-            <button type="button" class="btn" data-open-modal
-              data-title="Family Room" data-title-key="room.family"
-              data-type="Family" data-type-key="rooms.typeFamily"
-              data-price="$260 / night" data-price-key="rooms.familyPrice"
-              data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
-              data-desc-key="rooms.familyLongDesc"
-              data-i18n="rooms.viewDetails">
-              View Details
-            </button>
-            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-          </div>
-        </article>
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
 
-        <article class="card">
-          <span class="badge" data-i18n="home.badgeLuxury">Luxury</span>
-          <h2 style="margin-top: 10px;" data-i18n="room.penthouse">Penthouse</h2>
-          <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.penthousePrice">$400 / night</p>
-          <p class="text-muted" data-i18n="rooms.penthouseMeta">4 Guests &bull; 2 Bedrooms &bull; Rooftop Terrace</p>
-          <div class="row-actions">
-            <button type="button" class="btn" data-open-modal
-              data-title="Penthouse" data-title-key="room.penthouse"
-              data-type="Luxury" data-type-key="home.badgeLuxury"
-              data-price="$400 / night" data-price-key="home.penthousePrice"
-              data-desc="Top-floor penthouse with 2 bedrooms, private rooftop terrace, panoramic city views, and priority concierge service."
-              data-desc-key="rooms.penthouseLongDesc"
-              data-i18n="rooms.viewDetails">
-              View Details
-            </button>
-            <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-          </div>
-        </article>
-      </section>
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="rooms.typeFamily">Family</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.family">Family Room</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="rooms.familyPrice">$260 / night</p>
+        <p class="text-muted" data-i18n="rooms.familyMeta">4 Guests &bull; 2 Queen Beds &bull; Kitchenette</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Family Room" data-title-key="room.family"
+            data-type="Family" data-type-key="rooms.typeFamily" data-price="$260 / night"
+            data-price-key="rooms.familyPrice"
+            data-desc="Designed for families with 2 Queen beds, kitchenette, dining table, and extra space for up to 4 guests."
+            data-desc-key="rooms.familyLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge" data-i18n="home.badgeLuxury">Luxury</span>
+        <h2 style="margin-top: 10px;" data-i18n="room.penthouse">Penthouse</h2>
+        <p style="font-weight: 700; margin: 6px 0;" data-i18n="home.penthousePrice">$400 / night</p>
+        <p class="text-muted" data-i18n="rooms.penthouseMeta">4 Guests &bull; 2 Bedrooms &bull; Rooftop Terrace</p>
+        <div class="row-actions">
+          <button type="button" class="btn" data-open-modal data-title="Penthouse" data-title-key="room.penthouse"
+            data-type="Luxury" data-type-key="home.badgeLuxury" data-price="$400 / night"
+            data-price-key="home.penthousePrice"
+            data-desc="Top-floor penthouse with 2 bedrooms, private rooftop terrace, panoramic city views, and priority concierge service."
+            data-desc-key="rooms.penthouseLongDesc" data-i18n="rooms.viewDetails">
+            View Details
+          </button>
+          <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+        </div>
+      </article>
+    </section>
   </main>
 
   <div class="modal" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="modal-room-title">

@@ -24,80 +24,90 @@
   <link rel="stylesheet" href="css/components.css">
 </head>
 
-<body>
-  <div class="curtain curtain--left" id="curtain" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <div class=" navbar-inner">
-      <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
-      <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+  <body class="auth-page">
+    <div class="curtain curtain--left" id="curtain" aria-hidden="true"></div>
+
+    <header class="navbar">
+      <div class=" navbar-inner">
+        <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
           <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
           <li><a class="nav-link" href="login.html" data-i18n="nav.login">Log In</a></li>
           <li><a class="nav-link active" href="signup.html" data-i18n="nav.signup">Sign Up</a></li> -->
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="btn" id="lang-toggle">العربية</button>
+          <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-auth">
+      <section class="card auth-card">
+        <div class="auth-header">
+          <h1 data-i18n="signup.title">Sign Up</h1>
+          <p data-i18n="signup.subtitle">Create your Grand Hotel account</p>
+        </div>
+
+        <form class="form" action="" method="post">
+          <div class="field">
+            <label for="name" data-i18n="signup.nameLabel">Name</label>
+            <input class="input" type="text" id="name" name="SU_name" placeholder="Your full name"
+              data-i18n-placeholder="signup.namePlaceholder" required>
+          </div>
+
+          <div class="field">
+            <label for="email" data-i18n="signup.emailLabel">Email</label>
+            <input class="input" type="email" id="email" name="SU_email" placeholder="you@example.com"
+              data-i18n-placeholder="signup.emailPlaceholder" required>
+          </div>
+
+          <div class="field">
+            <label for="password" data-i18n="signup.passwordLabel">Password</label>
+            <input class="input" type="password" id="password" name="SU_password" placeholder="Create a password"
+              data-i18n-placeholder="signup.passwordPlaceholder" required>
+          </div>
+
+          <div class="field">
+            <label for="room-pref" data-i18n="signup.roomPrefLabel">Preferred Room Type</label>
+            <select class="select" id="room-pref" name="SU_room">
+              <option value="standard" data-i18n="room.standard">Standard Room</option>
+              <option value="deluxe" data-i18n="room.deluxe">Deluxe Suite</option>
+              <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
+            </select>
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="signup.submit">Sign Up</button>
+            <button type="button" class="btn btn-block" data-curtain-link="login.html" data-i18n="signup.switch">Already
+              have an account? Log
+              in</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="auth-side">
+        <span class="badge" data-i18n="brand">Grand Hotel</span>
+        <ul class="auth-highlights">
+          <li data-i18n="auth.point1">Luxury suites with panoramic city views</li>
+          <li data-i18n="auth.point2">24/7 concierge &amp; gourmet room service</li>
+          <li data-i18n="auth.point3">Heated rooftop pool, spa &amp; fitness club</li>
         </ul>
-      </nav>
-      <div class="nav-actions">
-        <button type="button" class="btn" id="lang-toggle">العربية</button>
-        <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
-      </div>
-    </div>
-  </header>
+      </aside>
+    </main>
 
-  <main class="main-auth">
-    <section class="card auth-card">
-      <div class="auth-header">
-        <h1 data-i18n="signup.title">Sign Up</h1>
-        <p data-i18n="signup.subtitle">Create your Grand Hotel account</p>
-      </div>
+    <footer class="footer" data-i18n="footer.copy">
+      Grand Hotel &copy; 2026
+    </footer>
 
-      <form class="form" action="" method="post">
-        <div class="field">
-          <label for="name" data-i18n="signup.nameLabel">Name</label>
-          <input class="input" type="text" id="name" name="SU_name" placeholder="Your full name"
-            data-i18n-placeholder="signup.namePlaceholder" required>
-        </div>
-
-        <div class="field">
-          <label for="email" data-i18n="signup.emailLabel">Email</label>
-          <input class="input" type="email" id="email" name="SU_email" placeholder="you@example.com"
-            data-i18n-placeholder="signup.emailPlaceholder" required>
-        </div>
-
-        <div class="field">
-          <label for="password" data-i18n="signup.passwordLabel">Password</label>
-          <input class="input" type="password" id="password" name="SU_password" placeholder="Create a password"
-            data-i18n-placeholder="signup.passwordPlaceholder" required>
-        </div>
-
-        <div class="field">
-          <label for="room-pref" data-i18n="signup.roomPrefLabel">Preferred Room Type</label>
-          <select class="select" id="room-pref" name="SU_room">
-            <option value="standard" data-i18n="room.standard">Standard Room</option>
-            <option value="deluxe" data-i18n="room.deluxe">Deluxe Suite</option>
-            <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
-          </select>
-        </div>
-
-        <div class="auth-actions">
-          <button type="submit" class="btn btn-primary btn-block" data-i18n="signup.submit">Sign Up</button>
-          <button type="button" class="btn btn-block" data-curtain-link="login.html" data-i18n="signup.switch">Already
-            have an account? Log
-            in</button>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <footer class="footer" data-i18n="footer.copy">
-    Grand Hotel &copy; 2026
-  </footer>
-
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 
 </html>

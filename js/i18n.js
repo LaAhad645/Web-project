@@ -64,6 +64,9 @@ const translations = {
     "login.forgot": "Forgot password?",
     "login.submit": "Log In",
     "login.switch": "Don't have an account? Sign up",
+    "auth.point1": "Luxury suites with panoramic city views",
+    "auth.point2": "24/7 concierge & gourmet room service",
+    "auth.point3": "Heated rooftop pool, spa & fitness club",
 
     "title.signup": "Sign Up - Grand Hotel",
     "signup.title": "Sign Up",
@@ -267,6 +270,9 @@ const translations = {
     "login.forgot": "هل نسيت كلمة المرور؟",
     "login.submit": "تسجيل الدخول",
     "login.switch": "ليس لديك حساب؟ أنشئ حساباً",
+    "auth.point1": "أجنحة فاخرة بإطلالات بانورامية على المدينة",
+    "auth.point2": "خدمة غرف فاخرة وكونسيرج على مدار الساعة",
+    "auth.point3": "مسبح مدفأ على السطح وسبا ونادٍ رياضي",
 
     "title.signup": "إنشاء حساب - فندق جراند",
     "signup.title": "إنشاء حساب",
