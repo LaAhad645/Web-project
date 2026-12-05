@@ -192,3 +192,31 @@ if (roomsGrid && filterType && filterGuests && sortRooms) {
   filterGuests.addEventListener("change", updateRooms);
   sortRooms.addEventListener("change", updateRooms);
 }
+
+// Dropdown menus (navbar)
+const dropdowns = document.querySelectorAll("[data-dropdown]");
+
+for (let i = 0; i < dropdowns.length; i++) {
+  const dropdown = dropdowns[i];
+  const toggleBtn = dropdown.querySelector("[data-dropdown-toggle]");
+  if (!toggleBtn) continue;
+
+  toggleBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    const isOpen = dropdown.classList.contains("open");
+
+    for (let j = 0; j < dropdowns.length; j++) {
+      dropdowns[j].classList.remove("open");
+    }
+
+    if (!isOpen) {
+      dropdown.classList.add("open");
+    }
+  });
+}
+
+document.addEventListener("click", function () {
+  for (let i = 0; i < dropdowns.length; i++) {
+    dropdowns[i].classList.remove("open");
+  }
+});

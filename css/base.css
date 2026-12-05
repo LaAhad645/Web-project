@@ -16,7 +16,36 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-  body.auth-page::before {
+  body:not(.auth-page) {
+  background-color: var(--bg-surface);
+}
+
+body:not(.auth-page)::before,
+body:not(.auth-page)::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body:not(.auth-page)::before {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  right: -70px;
+}
+
+body:not(.auth-page)::after {
+  width: 280px;
+  height: 280px;
+  bottom: -70px;
+  left: -60px;
+  border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+}
+
+body.auth-page::before {
     content: "";
     position: fixed;
     inset: 0;

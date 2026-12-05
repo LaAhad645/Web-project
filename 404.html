@@ -24,9 +24,23 @@
 <body>
   <header class="navbar">
     <div class=" navbar-inner">
-      <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
+      <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img
+          src="images/logo.webp" alt="Grand Hotel"></a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
+          <li class="dropdown" data-dropdown>
+            <button type="button" class="btn" data-dropdown-toggle>
+              <span data-i18n="nav.explore">Explore</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
+              <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
+              <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+              <a class="dropdown-item" href="account.html" data-i18n="nav.account">Account</a>
+              <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+            </div>
+          </li>
           <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
@@ -37,13 +51,16 @@
       </nav>
       <div class="nav-actions">
         <button type="button" class="btn" id="lang-toggle">العربية</button>
-        <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+        <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
+        <a href="account.html" class="nav-pfp" style="margin-inline-end: 20px;" title="Account" aria-label="Account">
+          <img src="images/default-pfp.svg" alt="Profile">
+        </a>
       </div>
     </div>
   </header>
 
   <main class="main-center">
-    <section class="card auth-card" style="text-align: center;">
+    <section class="card auth-card shape-arch" style="text-align: center;">
       <span class="badge">404</span>
       <h1 style="margin-top: 12px;" data-i18n="notFound.title">Page Not Found</h1>
       <p class="text-muted" style="margin: 10px 0 20px;" data-i18n="notFound.desc">

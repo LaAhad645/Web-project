@@ -24,119 +24,146 @@
 <body>
     <header class="navbar">
         <div class=" navbar-inner">
-            <a class="brand" style="margin-inline-start: 20px;" href="index.html" data-i18n="brand">Grand Hotel</a>
+            <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img
+                    src="images/logo.webp" alt="Grand Hotel"></a>
             <nav aria-label="Main navigation">
                 <ul class="nav-links">
+                    <li class="dropdown" data-dropdown>
+                        <button type="button" class="btn" data-dropdown-toggle>
+                            <span data-i18n="nav.explore">Explore</span>
+                            <span aria-hidden="true">&#9662;</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
+                            <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
+                            <a class="dropdown-item active" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+                            <a class="dropdown-item" href="account.html" data-i18n="nav.account">Account</a>
+                            <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <ul class="nav-links">
                     <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
                     <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
                     <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
                     <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
                     <li><a class="nav-link" href="login.html" data-i18n="nav.login">Log In</a></li>
                     <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li>
-                </ul>
+                </ul> -->
             </nav>
             <div class="nav-actions">
                 <button type="button" class="btn" id="lang-toggle">العربية</button>
-                <button type="button" style="margin-inline-end: 20px;" class="btn" id="theme-toggle">Dark Mode</button>
+                <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
+                <a href="account.html" class="nav-pfp" style="margin-inline-end: 20px;" title="Account"
+                    aria-label="Account">
+                    <img src="images/default-pfp.svg" alt="Profile">
+                </a>
             </div>
         </div>
     </header>
 
     <main class="page-main">
-            <div class="page-header">
-                <div>
-                    <h1 data-i18n="checkout.title">Checkout</h1>
-                    <p class="text-muted" data-i18n="checkout.subtitle">Complete your reservation details below.</p>
+        <!-- <div class="page-header"> -->
+        <div>
+            <h1 data-i18n="checkout.title" style="text-align: center;">Checkout</h1>
+            <p class="text-muted" data-i18n="checkout.subtitle" style="text-align:center;">Complete your reservation
+                details below.</p>
+        </div>
+        <a href="rooms.html" class="btn" data-i18n="checkout.backToRooms">Back to Rooms</a>
+        <!-- </div> -->
+
+        <div class="grid grid-2">
+            <section class="card shape-arch">
+                <h2 style="margin-bottom: 16px;" data-i18n="checkout.guestInfo">Guest &amp; Payment Info</h2>
+                <form class="form" data-demo-form="checkout-notice">
+                    <div class="field">
+                        <label for="guest-name" data-i18n="checkout.fullName">Full Name</label>
+                        <input class="input" id="guest-name" type="text" placeholder="Alex Morgan"
+                            data-i18n-placeholder="checkout.namePlaceholder" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="guest-email" data-i18n="checkout.email">Email</label>
+                        <input class="input" id="guest-email" type="email" placeholder="alex@example.com" required>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="field">
+                            <label for="stay-in" data-i18n="home.checkin">Check-in</label>
+                            <input class="input" id="stay-in" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="stay-out" data-i18n="home.checkout">Check-out</label>
+                            <input class="input" id="stay-out" type="date" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="room-choice" data-i18n="checkout.roomSelection">Room Selection</label>
+                        <select class="select" id="room-choice">
+                            <option value="standard" data-i18n="checkout.optStandard">Standard Room ($120 / night)
+                            </option>
+                            <option value="deluxe" selected data-i18n="checkout.optDeluxe">Deluxe Suite ($220 / night)
+                            </option>
+                            <option value="family" data-i18n="checkout.optFamily">Family Room ($260 / night)</option>
+                            <option value="penthouse" data-i18n="checkout.optPenthouse">Penthouse ($400 / night)
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="payment-method" data-i18n="checkout.paymentMethod">Payment Method</label>
+                        <select class="select" id="payment-method">
+                            <option value="card" data-i18n="checkout.payCard">Credit / Debit Card</option>
+                            <option value="hotel" data-i18n="checkout.payHotel">Pay at Hotel</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" data-i18n="checkout.confirm">Confirm
+                        Booking</button>
+                </form>
+
+                <div class="notice" id="checkout-notice">
+                    <span data-i18n="checkout.noticePrefix">Reservation request submitted! You can view it on your
+                    </span><a href="account.html"><strong data-i18n="nav.account">Account</strong></a><span
+                        data-i18n="checkout.noticeSuffix"> page.</span>
                 </div>
-                <a href="rooms.html" class="btn" data-i18n="checkout.backToRooms">Back to Rooms</a>
-            </div>
+            </section>
 
-            <div class="grid grid-2">
-                <section class="card">
-                    <h2 style="margin-bottom: 16px;" data-i18n="checkout.guestInfo">Guest &amp; Payment Info</h2>
-                    <form class="form" data-demo-form="checkout-notice">
-                        <div class="field">
-                            <label for="guest-name" data-i18n="checkout.fullName">Full Name</label>
-                            <input class="input" id="guest-name" type="text" placeholder="Alex Morgan" data-i18n-placeholder="checkout.namePlaceholder" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="guest-email" data-i18n="checkout.email">Email</label>
-                            <input class="input" id="guest-email" type="email" placeholder="alex@example.com" required>
-                        </div>
-
-                        <div class="grid grid-2">
-                            <div class="field">
-                                <label for="stay-in" data-i18n="home.checkin">Check-in</label>
-                                <input class="input" id="stay-in" type="date" required>
-                            </div>
-                            <div class="field">
-                                <label for="stay-out" data-i18n="home.checkout">Check-out</label>
-                                <input class="input" id="stay-out" type="date" required>
-                            </div>
-                        </div>
-
-                        <div class="field">
-                            <label for="room-choice" data-i18n="checkout.roomSelection">Room Selection</label>
-                            <select class="select" id="room-choice">
-                                <option value="standard" data-i18n="checkout.optStandard">Standard Room ($120 / night)</option>
-                                <option value="deluxe" selected data-i18n="checkout.optDeluxe">Deluxe Suite ($220 / night)</option>
-                                <option value="family" data-i18n="checkout.optFamily">Family Room ($260 / night)</option>
-                                <option value="penthouse" data-i18n="checkout.optPenthouse">Penthouse ($400 / night)</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="payment-method" data-i18n="checkout.paymentMethod">Payment Method</label>
-                            <select class="select" id="payment-method">
-                                <option value="card" data-i18n="checkout.payCard">Credit / Debit Card</option>
-                                <option value="hotel" data-i18n="checkout.payHotel">Pay at Hotel</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block" data-i18n="checkout.confirm">Confirm Booking</button>
-                    </form>
-
-                    <div class="notice" id="checkout-notice">
-                        <span data-i18n="checkout.noticePrefix">Reservation request submitted! You can view it on your </span><a
-                            href="account.html"><strong data-i18n="nav.account">Account</strong></a><span data-i18n="checkout.noticeSuffix"> page.</span>
-                    </div>
-                </section>
-
-                <aside class="card">
-                    <span class="badge" data-i18n="checkout.freeCancel">Free Cancellation</span>
-                    <h2 style="margin: 12px 0;" data-i18n="checkout.summary">Booking Summary</h2>
-                    <div class="table-wrap">
-                        <table class="table">
-                            <tbody>
-                                <tr>
-                                    <th data-i18n="checkout.rowRoom">Room</th>
-                                    <td data-i18n="room.deluxe">Deluxe Suite</td>
-                                </tr>
-                                <tr>
-                                    <th data-i18n="checkout.rowNights">Nights</th>
-                                    <td data-i18n="checkout.nightsVal">2 Nights</td>
-                                </tr>
-                                <tr>
-                                    <th data-i18n="checkout.rowRate">Rate</th>
-                                    <td data-i18n="checkout.rateVal">$220 x 2 = $440</td>
-                                </tr>
-                                <tr>
-                                    <th data-i18n="checkout.rowTaxes">Taxes &amp; Fees</th>
-                                    <td>$44</td>
-                                </tr>
-                                <tr>
-                                    <th data-i18n="checkout.rowTotal">Total</th>
-                                    <td><strong>$484</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-muted" style="margin-top: 14px;" data-i18n="checkout.help">
-                        Need help? Contact the front desk anytime before check-in.
-                    </p>
-                </aside>
-            </div>
+            <aside class="card shape-leaf">
+                <span class="badge" data-i18n="checkout.freeCancel">Free Cancellation</span>
+                <h2 style="margin: 12px 0;" data-i18n="checkout.summary">Booking Summary</h2>
+                <div class="table-wrap">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th data-i18n="checkout.rowRoom">Room</th>
+                                <td data-i18n="room.deluxe">Deluxe Suite</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="checkout.rowNights">Nights</th>
+                                <td data-i18n="checkout.nightsVal">2 Nights</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="checkout.rowRate">Rate</th>
+                                <td data-i18n="checkout.rateVal">$220 x 2 = $440</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="checkout.rowTaxes">Taxes &amp; Fees</th>
+                                <td>$44</td>
+                            </tr>
+                            <tr>
+                                <th data-i18n="checkout.rowTotal">Total</th>
+                                <td><strong>$484</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-muted" style="margin-top: 14px;" data-i18n="checkout.help">
+                    Need help? Contact the front desk anytime before check-in.
+                </p>
+            </aside>
+        </div>
     </main>
 
     <footer class="footer" data-i18n="footer.copy">

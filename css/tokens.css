@@ -35,12 +35,14 @@
 
   /* Layout & typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --radius: 8px;
+  --radius: 24px;
+  --radius-pill: 999px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --curtain-speed: 0.6s;
-  --bg-nav: rgba(255, 247, 184, 0.75);
+  --bg-nav: rgba(255, 247, 184, 0.78);
+  --shadow-soft: 0 10px 28px rgba(26, 23, 0, 0.08);
 }
 
 [data-theme="dark"] {
@@ -63,5 +65,6 @@
 
   --border-color: var(--color-700);
   --focus-ring: var(--color-300);
-  --bg-nav: rgba(71, 63, 0, 0.75);
+  --bg-nav: rgba(71, 63, 0, 0.78);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
 }

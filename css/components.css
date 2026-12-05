@@ -20,18 +20,23 @@
 }
 
 .brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  background-color: var(--primary);
-  color: var(--on-primary);
-  border: 2px solid var(--on-primary);
-  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.brand img {
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 .brand:hover {
   text-decoration: none;
-  background-color: var(--primary-hover);
+  transform: scale(1.05);
 }
 
 .nav-links {
@@ -43,8 +48,8 @@
 
 .nav-link {
   font-weight: 600;
-  padding: 6px 10px;
-  border-radius: var(--radius);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
 }
 
 .nav-link:hover,
@@ -59,31 +64,66 @@
   gap: var(--space-sm);
 }
 
+.nav-pfp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-pfp:hover,
+.nav-pfp.active {
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.nav-pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 20px;
   background-color: var(--btn-bg);
   color: var(--btn-text);
-  border: 2px solid var(--border-color);
-  border-radius: var(--radius);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 65%, transparent);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn:hover {
   background-color: var(--btn-hover);
+  transform: translateY(-1px);
   text-decoration: none;
 }
 
 .btn:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+#theme-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
 }
 
 .btn-primary {
@@ -102,6 +142,47 @@
 
 .btn-block {
   width: 100%;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 190px;
+  padding: 8px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 200;
+}
+
+.dropdown.open .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: var(--bg-subtle);
+  text-decoration: none;
 }
 
 /* Unified Form Fields & Dropdowns */
@@ -132,12 +213,16 @@ input[type="date"],
 select,
 textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 18px;
   background-color: var(--bg-input);
   color: var(--text-main);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 65%, transparent);
+  border-radius: var(--radius-pill);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+textarea {
   border-radius: var(--radius);
-  transition: border-color 0.2s ease, background-color 0.25s ease;
 }
 
 .input:focus,
@@ -145,22 +230,50 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.check-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.check-field input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-input);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.check-field input[type="checkbox"]:checked {
+  background-color: var(--primary);
+  border-color: var(--on-primary);
+  box-shadow: inset 0 0 0 4px var(--bg-input);
 }
 
 /* Unified dropdown arrow across all pages */
 .select,
 select {
   appearance: none;
-  padding-inline-end: 36px;
+  padding-inline-end: 40px;
   cursor: pointer;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--text-main) 50%),
     linear-gradient(135deg, var(--text-main) 50%, transparent 50%);
   background-position:
-    calc(100% - 18px) center,
-    calc(100% - 13px) center;
+    calc(100% - 22px) center,
+    calc(100% - 17px) center;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
@@ -168,16 +281,40 @@ select {
 [dir="rtl"] .select,
 [dir="rtl"] select {
   background-position:
-    13px center,
-    18px center;
+    17px center,
+    22px center;
 }
 
-/* Card */
+/* Card & Shapes */
 .card {
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 45%, transparent);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-lg);
+}
+
+.shape-leaf {
+  border-radius: 36px 14px 36px 14px;
+}
+
+.shape-arch {
+  border-radius: 44px 44px 20px 20px;
+}
+
+.auth-circle {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-soft);
 }
 
 .auth-card {
@@ -305,14 +442,16 @@ select {
   width: 100%;
   border-collapse: collapse;
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 45%, transparent);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .table th,
 .table td {
-  padding: 10px 12px;
+  padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 35%, transparent);
 }
 
 .table th {
@@ -321,15 +460,20 @@ select {
 
 /* Tabs */
 .tabs {
-  display: flex;
+  display: inline-flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: var(--space-sm);
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 40%, transparent);
 }
 
 .tab {
-  padding: 8px 14px;
-  border-radius: var(--radius);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: transparent;
   font-weight: 600;
   cursor: pointer;
 }
@@ -432,10 +576,10 @@ select {
 }
 
 .notice {
-  padding: 10px 14px;
-  border-radius: var(--radius);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
   background-color: var(--bg-subtle);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid color-mix(in srgb, var(--border-color) 55%, transparent);
   margin-top: var(--space-md);
   display: none;
 }
