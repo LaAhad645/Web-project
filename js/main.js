@@ -136,3 +136,59 @@ demoForms.forEach(function (form) {
     }
   });
 });
+
+// Room filtering and sorting (rooms.html)
+const roomsGrid = document.getElementById("rooms-grid");
+const filterType = document.getElementById("filter-type");
+const filterGuests = document.getElementById("filter-guests");
+const sortRooms = document.getElementById("sort-rooms");
+
+if (roomsGrid && filterType && filterGuests && sortRooms) {
+  // Save the original list of room cards so "Recommended" restores the starting order
+  const originalCards = [];
+  for (let i = 0; i < roomsGrid.children.length; i++) {
+    originalCards.push(roomsGrid.children[i]);
+  }
+
+  function updateRooms() {
+    const selectedType = filterType.value;
+    const selectedGuests = filterGuests.value;
+    const selectedSort = sortRooms.value;
+
+    // 1. Copy the original cards list so we can sort it safely
+    const cardsToShow = originalCards.slice();
+
+    // 2. Sort the list by price if needed
+    if (selectedSort === "price-low") {
+      cardsToShow.sort(function (a, b) {
+        return Number(a.getAttribute("data-price")) - Number(b.getAttribute("data-price"));
+      });
+    } else if (selectedSort === "price-high") {
+      cardsToShow.sort(function (a, b) {
+        return Number(b.getAttribute("data-price")) - Number(a.getAttribute("data-price"));
+      });
+    }
+
+    // 3. Show or hide each card and put it in the new order
+    for (let i = 0; i < cardsToShow.length; i++) {
+      const card = cardsToShow[i];
+      const cardType = card.getAttribute("data-type");
+      const cardGuests = Number(card.getAttribute("data-guests"));
+
+      const matchesType = (selectedType === "all") || (cardType === selectedType);
+      const matchesGuests = (selectedGuests === "any") || (cardGuests <= Number(selectedGuests));
+
+      if (matchesType && matchesGuests) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+
+      roomsGrid.appendChild(card);
+    }
+  }
+
+  filterType.addEventListener("change", updateRooms);
+  filterGuests.addEventListener("change", updateRooms);
+  sortRooms.addEventListener("change", updateRooms);
+}
