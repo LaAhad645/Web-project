@@ -145,7 +145,6 @@
   margin: 8px 0;
 }
 
-/* Staggered page-load entrance animation */
 @keyframes fadeUp {
   from {
     opacity: 0;

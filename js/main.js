@@ -1,4 +1,3 @@
-// Theme toggle (light / dark)
 const themeToggle = document.getElementById("theme-toggle");
 
 
@@ -40,7 +39,6 @@ if (themeToggle) {
   });
 }
 
-// Curtain opening when arriving from login <-> signup switch
 if (document.documentElement.classList.contains("curtain-start")) {
   setTimeout(function () {
     document.documentElement.classList.remove("curtain-start");
@@ -50,7 +48,6 @@ if (document.documentElement.classList.contains("curtain-start")) {
   }, 40);
 }
 
-// Curtain closing before switching between login and signup
 const curtain = document.getElementById("curtain");
 const switchButtons = document.querySelectorAll("[data-curtain-link]");
 
@@ -67,7 +64,6 @@ switchButtons.forEach(function (button) {
   });
 });
 
-// Room details modal (rooms.html)
 const roomModal = document.getElementById("room-modal");
 const openModalButtons = document.querySelectorAll("[data-open-modal]");
 const closeModalButtons = document.querySelectorAll("[data-close-modal]");
@@ -107,7 +103,6 @@ if (roomModal) {
   });
 }
 
-// Tabs (admin.html)
 const tabButtons = document.querySelectorAll("[data-tab]");
 const tabPanels = document.querySelectorAll("[data-panel]");
 
@@ -124,7 +119,6 @@ tabButtons.forEach(function (button) {
   });
 });
 
-// Basic demo form feedback (checkout & account)
 const demoForms = document.querySelectorAll("[data-demo-form]");
 demoForms.forEach(function (form) {
   form.addEventListener("submit", function (event) {
@@ -137,14 +131,12 @@ demoForms.forEach(function (form) {
   });
 });
 
-// Room filtering and sorting (rooms.html)
 const roomsGrid = document.getElementById("rooms-grid");
 const filterType = document.getElementById("filter-type");
 const filterGuests = document.getElementById("filter-guests");
 const sortRooms = document.getElementById("sort-rooms");
 
 if (roomsGrid && filterType && filterGuests && sortRooms) {
-  // Save the original list of room cards so "Recommended" restores the starting order
   const originalCards = [];
   for (let i = 0; i < roomsGrid.children.length; i++) {
     originalCards.push(roomsGrid.children[i]);
@@ -155,10 +147,8 @@ if (roomsGrid && filterType && filterGuests && sortRooms) {
     const selectedGuests = filterGuests.value;
     const selectedSort = sortRooms.value;
 
-    // 1. Copy the original cards list so we can sort it safely
     const cardsToShow = originalCards.slice();
 
-    // 2. Sort the list by price if needed
     if (selectedSort === "price-low") {
       cardsToShow.sort(function (a, b) {
         return Number(a.getAttribute("data-price")) - Number(b.getAttribute("data-price"));
@@ -169,7 +159,6 @@ if (roomsGrid && filterType && filterGuests && sortRooms) {
       });
     }
 
-    // 3. Show or hide each card and put it in the new order
     for (let i = 0; i < cardsToShow.length; i++) {
       const card = cardsToShow[i];
       const cardType = card.getAttribute("data-type");
@@ -193,7 +182,6 @@ if (roomsGrid && filterType && filterGuests && sortRooms) {
   sortRooms.addEventListener("change", updateRooms);
 }
 
-// Dropdown menus (navbar)
 const dropdowns = document.querySelectorAll("[data-dropdown]");
 
 for (let i = 0; i < dropdowns.length; i++) {

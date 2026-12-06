@@ -1,4 +1,3 @@
-/* Navbar */
 .navbar {
   direction: ltr;
   position: sticky;
@@ -91,7 +90,6 @@
   display: block;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -144,7 +142,6 @@
   width: 100%;
 }
 
-/* Dropdown Menu */
 .dropdown {
   position: relative;
   display: inline-block;
@@ -185,7 +182,6 @@
   text-decoration: none;
 }
 
-/* Unified Form Fields & Dropdowns */
 .form {
   display: flex;
   flex-direction: column;
@@ -262,7 +258,6 @@ textarea:focus {
   box-shadow: inset 0 0 0 4px var(--bg-input);
 }
 
-/* Unified dropdown arrow across all pages */
 .select,
 select {
   appearance: none;
@@ -285,7 +280,6 @@ select {
     22px center;
 }
 
-/* Card & Shapes */
 .card {
   background-color: var(--bg-surface);
   border: 1.5px solid color-mix(in srgb, var(--border-color) 45%, transparent);
@@ -425,7 +419,6 @@ select {
   margin-top: 4px;
 }
 
-/* Badge */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -437,7 +430,6 @@ select {
   border: 1px solid var(--on-primary);
 }
 
-/* Table */
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -458,7 +450,6 @@ select {
   background-color: var(--bg-subtle);
 }
 
-/* Tabs */
 .tabs {
   display: flex;
   justify-content: center;
@@ -487,7 +478,6 @@ select {
   color: var(--on-primary);
 }
 
-/* Modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -523,7 +513,6 @@ select {
   margin-top: var(--space-lg);
 }
 
-/* Page layout helpers */
 .page-main {
   flex: 1;
   padding: var(--space-lg) 0;
@@ -592,7 +581,6 @@ select {
   display: block;
 }
 
-/* Footer */
 .footer {
   background-color: transparent;
   /* border-top: 2px solid var(--border-color); */
@@ -607,7 +595,6 @@ select {
   text-align: right;
 }
 
-/* Curtain Transition */
 .curtain {
   position: fixed;
   top: 0;
