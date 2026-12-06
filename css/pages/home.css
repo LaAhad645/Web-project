@@ -164,7 +164,6 @@
 .hero .hero-actions,
 .section,
 .grid .card {
-  padding: 30px;
   opacity: 0;
   animation: fadeUp 0.55s ease-out forwards;
 }
