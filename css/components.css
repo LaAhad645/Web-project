@@ -151,7 +151,7 @@
 }
 
 .dropdown-menu {
-  position: absolute;
+  position: left;
   top: calc(100% + 10px);
   left: 0;
   min-width: 190px;
@@ -460,9 +460,13 @@ select {
 
 /* Tabs */
 .tabs {
-  display: inline-flex;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--space-sm);
+  width: fit-content;
+  margin-inline: auto;
   padding: 6px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
