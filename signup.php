@@ -1,4 +1,5 @@
 <?php
+session_start();
 require "db.php";
 
 $message = "";
@@ -13,7 +14,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password, room_pref) VALUES (?, ?, ?, ?)");
         mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $password, $room);
         mysqli_stmt_execute($stmt);
-        $message = "Account created! You can now log in.";
+
+        $_SESSION["user_id"]   = mysqli_insert_id($conn);
+        $_SESSION["user_name"] = $name;
+        header("Location: account.php");
+        exit;
     } catch (mysqli_sql_exception $e) {
         if ($e->getCode() == 1062) {
             $message = "An account with this email already exists.";
