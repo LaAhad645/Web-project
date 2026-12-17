@@ -6,7 +6,6 @@
   background-color: var(--bg-nav);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  /* border-bottom: 2px solid var(--border-color); */
   padding: 12px 0;
 }
 
@@ -334,7 +333,6 @@ select {
   background-color: transparent;
   border: none;
   border-right: none;
-  /*2px solid var(--border-color);*/
   border-radius: 0;
   display: flex;
   flex-direction: column;
@@ -345,7 +343,6 @@ select {
 .main-auth--right .auth-card {
   border-right: none;
   border-left: none;
-  /*2px solid var(--border-color);*/
 }
 
 .auth-side {
@@ -583,7 +580,6 @@ select {
 
 .footer {
   background-color: transparent;
-  /* border-top: 2px solid var(--border-color); */
   padding: var(--space-md) 20px;
   text-align: start;
   color: var(--text-muted);

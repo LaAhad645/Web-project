@@ -53,10 +53,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <link rel="stylesheet" href="css/components.css">
 </head>
 
-
   <body class="auth-page">
     <div class="curtain curtain--right" id="curtain" aria-hidden="true"></div>
-    <!--<div class="container navbar-inner"> -->
     <header class="navbar">
       <div class="navbar-inner">
         <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img src="images/logo.webp" alt="Grand Hotel"></a>
@@ -75,12 +73,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
               </div>
             </li>
-            <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
-          <li><a class="nav-link" href="account.php" data-i18n="nav.account">Account</a></li>
-          <li><a class="nav-link" href="admin.php" data-i18n="nav.admin">Admin</a></li>
-          <li><a class="nav-link active" href="login.php" data-i18n="nav.login">Log In</a></li>
-          <li><a class="nav-link" href="signup.php" data-i18n="nav.signup">Sign Up</a></li> -->
           </ul>
         </nav>
         <div class="nav-actions">
@@ -147,7 +139,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <footer class="footer">
       <span data-i18n="footer.copy">Grand Hotel &copy; 2026</span>
-      <!-- <div class="container" style="text-align: left;">Grand Hotel &copy; 2026</div> -->
     </footer>
 
     <script src="js/i18n.js"></script>
