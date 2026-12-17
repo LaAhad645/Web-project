@@ -1,15 +1,15 @@
 :root {
-  --color-50: #FFFCE6;
-  --color-100: #FFF7B8;
-  --color-200: #FFF18A;
-  --color-300: #FFEC5C;
-  --color-400: #FFE72E;
-  --color-500: #FFE300;
-  --color-600: #D1B900;
-  --color-700: #A39000;
-  --color-800: #756800;
-  --color-900: #473F00;
-  --color-950: #1A1700;
+  --color-50: #F7F7F7;
+  --color-100: #EDEDED;
+  --color-200: #DCDCDC;
+  --color-300: #C2C2C2;
+  --color-400: #A0A0A0;
+  --color-500: #7A7A7A;
+  --color-600: #5C5C5C;
+  --color-700: #404040;
+  --color-800: #2B2B2B;
+  --color-900: #1B1B1B;
+  --color-950: #111111;
 
   --bg-page: var(--color-50);
   --bg-surface: var(--color-100);
@@ -17,18 +17,18 @@
   --bg-input: var(--color-50);
 
   --text-main: var(--color-950);
-  --text-muted: var(--color-800);
+  --text-muted: var(--color-600);
 
-  --primary: var(--color-500);
-  --primary-hover: var(--color-400);
-  --primary-active: var(--color-600);
-  --on-primary: var(--color-950);
+  --primary: var(--color-900);
+  --primary-hover: var(--color-700);
+  --primary-active: var(--color-950);
+  --on-primary: var(--color-50);
 
   --btn-bg: var(--color-200);
   --btn-hover: var(--color-300);
   --btn-text: var(--color-950);
 
-  --border-color: var(--color-700);
+  --border-color: var(--color-400);
   --focus-ring: var(--color-800);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -38,8 +38,8 @@
   --space-md: 16px;
   --space-lg: 24px;
   --curtain-speed: 0.6s;
-  --bg-nav: rgba(255, 247, 184, 0.78);
-  --shadow-soft: 0 10px 28px rgba(26, 23, 0, 0.08);
+  --bg-nav: rgba(237, 237, 237, 0.78);
+  --shadow-soft: 0 10px 28px rgba(17, 17, 17, 0.08);
 }
 
 [data-theme="dark"] {
@@ -49,19 +49,19 @@
   --bg-input: var(--color-950);
 
   --text-main: var(--color-50);
-  --text-muted: var(--color-200);
+  --text-muted: var(--color-300);
 
-  --primary: var(--color-500);
-  --primary-hover: var(--color-400);
-  --primary-active: var(--color-600);
+  --primary: var(--color-200);
+  --primary-hover: var(--color-100);
+  --primary-active: var(--color-300);
   --on-primary: var(--color-950);
 
   --btn-bg: var(--color-800);
   --btn-hover: var(--color-700);
   --btn-text: var(--color-50);
 
-  --border-color: var(--color-700);
+  --border-color: var(--color-600);
   --focus-ring: var(--color-300);
-  --bg-nav: rgba(71, 63, 0, 0.78);
+  --bg-nav: rgba(27, 27, 27, 0.78);
   --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
 }

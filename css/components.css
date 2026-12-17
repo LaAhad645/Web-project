@@ -485,7 +485,7 @@ select {
   align-items: center;
   justify-content: center;
   padding: var(--space-md);
-  background-color: rgba(26, 23, 0, 0.7);
+  background-color: rgba(17, 17, 17, 0.7);
   z-index: 500;
 }
 
