@@ -119,18 +119,6 @@ tabButtons.forEach(function (button) {
   });
 });
 
-const demoForms = document.querySelectorAll("[data-demo-form]");
-demoForms.forEach(function (form) {
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const noticeId = form.getAttribute("data-demo-form");
-    const notice = document.getElementById(noticeId);
-    if (notice) {
-      notice.classList.add("show");
-    }
-  });
-});
-
 const roomsGrid = document.getElementById("rooms-grid");
 const filterType = document.getElementById("filter-type");
 const filterGuests = document.getElementById("filter-guests");
