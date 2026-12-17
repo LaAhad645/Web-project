@@ -1,23 +1,26 @@
 <?php
-session_start();
-require "db.php";
+require "auth.php";
 
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email    = trim($_POST["username"]);
     $password = $_POST["password"];
+    $remember = isset($_POST["remember"]);
 
-    $stmt = mysqli_prepare($conn, "SELECT id, name, password FROM users WHERE email = ?");
+    $stmt = mysqli_prepare($conn, "SELECT id, name, password, role FROM users WHERE email = ?");
     mysqli_stmt_bind_param($stmt, "s", $email);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
     $user   = mysqli_fetch_assoc($result);
 
     if ($user && password_verify($password, $user["password"])) {
-        $_SESSION["user_id"]   = $user["id"];
-        $_SESSION["user_name"] = $user["name"];
-        header("Location: account.php");
+        loginUser($conn, $user, $remember);
+        if ($user["role"] === "admin") {
+            header("Location: admin.php");
+        } else {
+            header("Location: account.php");
+        }
         exit;
     } else {
         $message = "Wrong email or password.";
@@ -69,13 +72,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
                 <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
                 <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-                <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+                <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
               </div>
             </li>
             <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.php" data-i18n="nav.account">Account</a></li>
-          <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
+          <li><a class="nav-link" href="admin.php" data-i18n="nav.admin">Admin</a></li>
           <li><a class="nav-link active" href="login.php" data-i18n="nav.login">Log In</a></li>
           <li><a class="nav-link" href="signup.php" data-i18n="nav.signup">Sign Up</a></li> -->
           </ul>

@@ -1,6 +1,5 @@
 <?php
-session_start();
-require "db.php";
+require "auth.php";
 
 $message = "";
 
@@ -15,8 +14,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $password, $room);
         mysqli_stmt_execute($stmt);
 
-        $_SESSION["user_id"]   = mysqli_insert_id($conn);
-        $_SESSION["user_name"] = $name;
+        $newUser = ["id" => mysqli_insert_id($conn), "name" => $name, "role" => "user"];
+        loginUser($conn, $newUser, false);
         header("Location: account.php");
         exit;
     } catch (mysqli_sql_exception $e) {
@@ -73,13 +72,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
                 <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
                 <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-                <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+                <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
               </div>
             </li>
             <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.php" data-i18n="nav.account">Account</a></li>
-          <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
+          <li><a class="nav-link" href="admin.php" data-i18n="nav.admin">Admin</a></li>
           <li><a class="nav-link" href="login.php" data-i18n="nav.login">Log In</a></li>
           <li><a class="nav-link active" href="signup.php" data-i18n="nav.signup">Sign Up</a></li> -->
           </ul>

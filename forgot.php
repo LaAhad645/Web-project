@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $message = "No account found with this email. Check the spelling or sign up for a new account.";
     } else {
         $hash = password_hash($newPassword, PASSWORD_DEFAULT);
-        $stmt = mysqli_prepare($conn, "UPDATE users SET password = ? WHERE id = ?");
+        $stmt = mysqli_prepare($conn, "UPDATE users SET password = ?, remember_token = NULL WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "si", $hash, $user["id"]);
         mysqli_stmt_execute($stmt);
         $success = true;
@@ -64,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
               <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
               <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-              <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+              <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
             </div>
           </li>
         </ul>

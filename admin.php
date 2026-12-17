@@ -1,3 +1,16 @@
+<?php
+require "auth.php";
+
+// Not logged in: go log in. Logged in but not an admin: back to your account.
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+if ($_SESSION["role"] !== "admin") {
+    header("Location: account.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -38,13 +51,13 @@
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
               <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
               <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-              <a class="dropdown-item active" href="admin.html" data-i18n="nav.admin">Admin</a>
+              <a class="dropdown-item active" href="admin.php" data-i18n="nav.admin">Admin</a>
             </div>
           </li>
           <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
           <li><a class="nav-link" href="account.php" data-i18n="nav.account">Account</a></li>
-          <li><a class="nav-link active" href="admin.html" data-i18n="nav.admin">Admin</a></li>
+          <li><a class="nav-link active" href="admin.php" data-i18n="nav.admin">Admin</a></li>
           <li><a class="nav-link" href="login.php" data-i18n="nav.login">Log In</a></li>
           <li><a class="nav-link" href="signup.php" data-i18n="nav.signup">Sign Up</a></li> -->
         </ul>

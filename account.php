@@ -1,6 +1,5 @@
 <?php
-session_start();
-require "db.php";
+require "auth.php";
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
@@ -82,7 +81,7 @@ if (!$user) {
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
               <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
               <a class="dropdown-item active" href="account.php" data-i18n="nav.account">Account</a>
-              <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
+              <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
             </div>
           </li>
         </ul>
