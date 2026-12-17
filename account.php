@@ -1,3 +1,47 @@
+<?php
+session_start();
+require "db.php";
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+
+$userId  = $_SESSION["user_id"];
+$message = "";
+$saved   = false;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name  = trim($_POST["name"]);
+    $email = trim($_POST["email"]);
+    $room  = $_POST["room"];
+
+    try {
+        $stmt = mysqli_prepare($conn, "UPDATE users SET name = ?, email = ?, room_pref = ? WHERE id = ?");
+        mysqli_stmt_bind_param($stmt, "sssi", $name, $email, $room, $userId);
+        mysqli_stmt_execute($stmt);
+        $_SESSION["user_name"] = $name;
+        $saved = true;
+    } catch (mysqli_sql_exception $e) {
+        if ($e->getCode() == 1062) {
+            $message = "Another account already uses this email.";
+        } else {
+            $message = "Something went wrong. Please try again.";
+        }
+    }
+}
+
+$stmt = mysqli_prepare($conn, "SELECT name, email, room_pref FROM users WHERE id = ?");
+mysqli_stmt_bind_param($stmt, "i", $userId);
+mysqli_stmt_execute($stmt);
+$user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+if (!$user) {
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -37,7 +81,7 @@
               <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
               <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
-              <a class="dropdown-item active" href="account.html" data-i18n="nav.account">Account</a>
+              <a class="dropdown-item active" href="account.php" data-i18n="nav.account">Account</a>
               <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
             </div>
           </li>
@@ -46,7 +90,7 @@
       <div class="nav-actions">
         <button type="button" class="btn" id="lang-toggle">العربية</button>
         <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
-        <a href="account.html" class="nav-pfp active" style="margin-inline-end: 20px;" title="Account"
+        <a href="account.php" class="nav-pfp active" style="margin-inline-end: 20px;" title="Account"
           aria-label="Account">
           <img src="images/default-pfp.svg" alt="Profile">
         </a>
@@ -64,26 +108,34 @@
     <div class="grid grid-2 section" style="padding: 30px;">
       <section class="card shape-leaf">
         <h2 style="margin-bottom: 16px;" data-i18n="account.profileTitle">Profile Details</h2>
-        <form class="form" data-demo-form="profile-notice">
+        <form class="form" action="account.php" method="post">
           <div class="field">
             <label for="profile-name" data-i18n="checkout.fullName">Full Name</label>
-            <input class="input" id="profile-name" type="text" value="Alex Morgan" required>
+            <input class="input" id="profile-name" name="name" type="text" value="<?php echo htmlspecialchars($user["name"]); ?>" required>
           </div>
           <div class="field">
             <label for="profile-email" data-i18n="checkout.email">Email</label>
-            <input class="input" id="profile-email" type="email" value="alex@example.com" required>
+            <input class="input" id="profile-email" name="email" type="email" value="<?php echo htmlspecialchars($user["email"]); ?>" required>
           </div>
           <div class="field">
             <label for="profile-room" data-i18n="signup.roomPrefLabel">Preferred Room</label>
-            <select class="select" id="profile-room">
-              <option value="standard" data-i18n="room.standard">Standard Room</option>
-              <option value="deluxe" selected data-i18n="room.deluxe">Deluxe Suite</option>
-              <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
+            <select class="select" id="profile-room" name="room">
+              <option value="standard" <?php if ($user["room_pref"] === "standard") echo "selected"; ?> data-i18n="room.standard">Standard Room</option>
+              <option value="deluxe" <?php if ($user["room_pref"] === "deluxe") echo "selected"; ?> data-i18n="room.deluxe">Deluxe Suite</option>
+              <option value="penthouse" <?php if ($user["room_pref"] === "penthouse") echo "selected"; ?> data-i18n="room.penthouse">Penthouse</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-primary" data-i18n="account.saveProfile">Save Profile</button>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" data-i18n="account.saveProfile">Save Profile</button>
+            <a href="logout.php" class="btn">Log Out</a>
+          </div>
         </form>
-        <div class="notice" id="profile-notice" data-i18n="account.savedNotice">Profile changes saved.</div>
+        <?php if ($saved) { ?>
+          <div class="notice show" data-i18n="account.savedNotice">Profile changes saved.</div>
+        <?php } ?>
+        <?php if ($message !== "") { ?>
+          <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+        <?php } ?>
       </section>
 
       <section class="card shape-arch">

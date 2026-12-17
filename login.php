@@ -1,3 +1,29 @@
+<?php
+session_start();
+require "db.php";
+
+$message = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email    = trim($_POST["username"]);
+    $password = $_POST["password"];
+
+    $stmt = mysqli_prepare($conn, "SELECT id, name, password FROM users WHERE email = ?");
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $user   = mysqli_fetch_assoc($result);
+
+    if ($user && password_verify($password, $user["password"])) {
+        $_SESSION["user_id"]   = $user["id"];
+        $_SESSION["user_name"] = $user["name"];
+        header("Location: account.php");
+        exit;
+    } else {
+        $message = "Wrong email or password.";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,22 +68,22 @@
                 <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
                 <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
                 <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
-                <a class="dropdown-item" href="account.html" data-i18n="nav.account">Account</a>
+                <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
                 <a class="dropdown-item" href="admin.html" data-i18n="nav.admin">Admin</a>
               </div>
             </li>
             <!-- <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a class="nav-link" href="rooms.html" data-i18n="nav.rooms">Rooms</a></li>
-          <li><a class="nav-link" href="account.html" data-i18n="nav.account">Account</a></li>
+          <li><a class="nav-link" href="account.php" data-i18n="nav.account">Account</a></li>
           <li><a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a></li>
-          <li><a class="nav-link active" href="login.html" data-i18n="nav.login">Log In</a></li>
-          <li><a class="nav-link" href="signup.html" data-i18n="nav.signup">Sign Up</a></li> -->
+          <li><a class="nav-link active" href="login.php" data-i18n="nav.login">Log In</a></li>
+          <li><a class="nav-link" href="signup.php" data-i18n="nav.signup">Sign Up</a></li> -->
           </ul>
         </nav>
         <div class="nav-actions">
           <button type="button" class="btn" id="lang-toggle">العربية</button>
           <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
-          <a href="account.html" class="nav-pfp" style="margin-inline-end: 20px;" title="Account" aria-label="Account">
+          <a href="account.php" class="nav-pfp" style="margin-inline-end: 20px;" title="Account" aria-label="Account">
             <img src="images/default-pfp.svg" alt="Profile">
           </a>
         </div>
@@ -104,11 +130,15 @@
 
           <div class="auth-actions">
             <button type="submit" class="btn btn-primary btn-block" data-i18n="login.submit">Log In</button>
-            <button type="button" class="btn btn-block" data-curtain-link="signup.html" data-i18n="login.switch">Don't
+            <button type="button" class="btn btn-block" data-curtain-link="signup.php" data-i18n="login.switch">Don't
               have an account? Sign
               up</button>
           </div>
         </form>
+
+        <?php if ($message !== "") { ?>
+          <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+        <?php } ?>
       </section>
     </main>
 
