@@ -1,19 +1,24 @@
 <?php
-require "db.php";
+require "auth.php";
 
 $message = "";
 $success = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $email       = trim($_POST["email"]);
-    $newPassword = $_POST["new_password"];
+    $email       = postText("email");
+    $newPassword = postText("new_password", false);
 
-    $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    $user = null;
+    if ($email !== "" && $newPassword !== "") {
+        $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
+        $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    }
 
-    if (!$user) {
+    if ($email === "" || $newPassword === "") {
+        $message = "Please enter your email and a new password.";
+    } elseif (!$user) {
         $message = "No account found with this email. Check the spelling or sign up for a new account.";
     } else {
         $hash = password_hash($newPassword, PASSWORD_DEFAULT);
@@ -100,7 +105,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="field">
           <label for="email">Email</label>
           <input class="input" id="email" name="email" type="email" placeholder="you@example.com"
-            value="<?php echo isset($_POST["email"]) ? htmlspecialchars($_POST["email"]) : ""; ?>" required>
+            value="<?php echo htmlspecialchars(postText("email")); ?>" required>
         </div>
 
         <div class="field">

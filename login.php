@@ -4,8 +4,8 @@ require "auth.php";
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $email    = trim($_POST["username"]);
-    $password = $_POST["password"];
+    $email    = postText("username");
+    $password = postText("password", false);
     $remember = isset($_POST["remember"]);
 
     $stmt = mysqli_prepare($conn, "SELECT id, name, password, role FROM users WHERE email = ?");

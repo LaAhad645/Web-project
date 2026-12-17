@@ -9,6 +9,7 @@ function loginUser($conn, $user, $remember)
     $_SESSION["user_id"]   = $user["id"];
     $_SESSION["user_name"] = $user["name"];
     $_SESSION["role"]      = $user["role"];
+    $_SESSION["pw_hash"]   = $user["password"];
 
     // A long random value. The cookie only holds this, never the password or id.
     $token = bin2hex(random_bytes(32));
@@ -43,7 +44,7 @@ if (!isset($_SESSION["user_id"])) {
     }
 
     if ($token !== "") {
-        $stmt = mysqli_prepare($conn, "SELECT id, name, role FROM users WHERE remember_token = ?");
+        $stmt = mysqli_prepare($conn, "SELECT id, name, role, password FROM users WHERE remember_token = ?");
         mysqli_stmt_bind_param($stmt, "s", $token);
         mysqli_stmt_execute($stmt);
         $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -54,9 +55,59 @@ if (!isset($_SESSION["user_id"])) {
             $_SESSION["user_id"]   = $user["id"];
             $_SESSION["user_name"] = $user["name"];
             $_SESSION["role"]      = $user["role"];
+            $_SESSION["pw_hash"]   = $user["password"];
         } else {
             deleteCookie("admin_cookie");
             deleteCookie("user_cookie");
         }
     }
+}
+
+// Logged in? Make sure the password has not changed since this session
+// started. If it has (or the account was deleted), log this browser out.
+if (isset($_SESSION["user_id"])) {
+    $stmt = mysqli_prepare($conn, "SELECT password FROM users WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $_SESSION["user_id"]);
+    mysqli_stmt_execute($stmt);
+    $current = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+    if (!$current || !isset($_SESSION["pw_hash"]) || $current["password"] !== $_SESSION["pw_hash"]) {
+        $_SESSION = [];
+        deleteCookie("admin_cookie");
+        deleteCookie("user_cookie");
+    }
+}
+
+// Reads a form field safely: always returns a string, "" if it is missing.
+// Passwords are not trimmed, because spaces can be part of a password.
+function postText($key, $trim = true)
+{
+    if (!isset($_POST[$key]) || !is_string($_POST[$key])) {
+        return "";
+    }
+    return $trim ? trim($_POST[$key]) : $_POST[$key];
+}
+
+// The room types a user can pick as their preference.
+$allowedRooms = ["standard", "deluxe", "penthouse"];
+
+// Checks the profile fields from signup and the Account page.
+// Returns an error message, or "" when everything is fine.
+function checkProfile($name, $email, $room)
+{
+    global $allowedRooms;
+
+    if ($name === "" || $email === "" || $room === "") {
+        return "Please fill in all the fields.";
+    }
+    if (strlen($name) > 100) {
+        return "Your name is too long (100 characters at most).";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
+        return "Please enter a valid email address.";
+    }
+    if (!in_array($room, $allowedRooms, true)) {
+        return "Please choose a room type from the list.";
+    }
+    return "";
 }

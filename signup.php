@@ -4,25 +4,33 @@ require "auth.php";
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $name     = trim($_POST["SU_name"]);
-    $email    = trim($_POST["SU_email"]);
-    $password = password_hash($_POST["SU_password"], PASSWORD_DEFAULT);
-    $room     = $_POST["SU_room"];
+    $name     = postText("SU_name");
+    $email    = postText("SU_email");
+    $password = postText("SU_password", false);
+    $room     = postText("SU_room");
 
-    try {
-        $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password, room_pref) VALUES (?, ?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $password, $room);
-        mysqli_stmt_execute($stmt);
+    $message = checkProfile($name, $email, $room);
+    if ($message === "" && $password === "") {
+        $message = "Please fill in all the fields.";
+    }
 
-        $newUser = ["id" => mysqli_insert_id($conn), "name" => $name, "role" => "user"];
-        loginUser($conn, $newUser, false);
-        header("Location: account.php");
-        exit;
-    } catch (mysqli_sql_exception $e) {
-        if ($e->getCode() == 1062) {
-            $message = "An account with this email already exists.";
-        } else {
-            $message = "Something went wrong. Please try again.";
+    if ($message === "") {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        try {
+            $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password, room_pref) VALUES (?, ?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $hash, $room);
+            mysqli_stmt_execute($stmt);
+
+            $newUser = ["id" => mysqli_insert_id($conn), "name" => $name, "role" => "user", "password" => $hash];
+            loginUser($conn, $newUser, false);
+            header("Location: account.php");
+            exit;
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() == 1062) {
+                $message = "An account with this email already exists.";
+            } else {
+                $message = "Something went wrong. Please try again.";
+            }
         }
     }
 }

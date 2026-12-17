@@ -11,21 +11,25 @@ $message = "";
 $saved   = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $name  = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $room  = $_POST["room"];
+    $name  = postText("name");
+    $email = postText("email");
+    $room  = postText("room");
 
-    try {
-        $stmt = mysqli_prepare($conn, "UPDATE users SET name = ?, email = ?, room_pref = ? WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "sssi", $name, $email, $room, $userId);
-        mysqli_stmt_execute($stmt);
-        $_SESSION["user_name"] = $name;
-        $saved = true;
-    } catch (mysqli_sql_exception $e) {
-        if ($e->getCode() == 1062) {
-            $message = "Another account already uses this email.";
-        } else {
-            $message = "Something went wrong. Please try again.";
+    $message = checkProfile($name, $email, $room);
+
+    if ($message === "") {
+        try {
+            $stmt = mysqli_prepare($conn, "UPDATE users SET name = ?, email = ?, room_pref = ? WHERE id = ?");
+            mysqli_stmt_bind_param($stmt, "sssi", $name, $email, $room, $userId);
+            mysqli_stmt_execute($stmt);
+            $_SESSION["user_name"] = $name;
+            $saved = true;
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() == 1062) {
+                $message = "Another account already uses this email.";
+            } else {
+                $message = "Something went wrong. Please try again.";
+            }
         }
     }
 }
