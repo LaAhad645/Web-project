@@ -10,6 +10,15 @@ $userId  = $_SESSION["user_id"];
 $message = "";
 $saved   = false;
 
+if ($_SERVER["REQUEST_METHOD"] === "POST" && postText("action") === "cancel_booking") {
+    $bookingId = (int) postText("booking_id");
+    $stmt = mysqli_prepare($conn, "UPDATE bookings SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status IN ('pending', 'confirmed')");
+    mysqli_stmt_bind_param($stmt, "ii", $bookingId, $userId);
+    mysqli_stmt_execute($stmt);
+    header("Location: account.php");
+    exit;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $name  = postText("name");
     $email = postText("email");
@@ -44,6 +53,15 @@ if (!$user) {
     header("Location: login.php");
     exit;
 }
+
+$stmt = mysqli_prepare($conn, "SELECT b.id, b.check_in, b.check_out, b.status, r.type FROM bookings b JOIN rooms r ON r.id = b.room_id WHERE b.user_id = ? ORDER BY b.check_in DESC");
+mysqli_stmt_bind_param($stmt, "i", $userId);
+mysqli_stmt_execute($stmt);
+$myBookings = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+
+$roomNames = ["standard" => "room.standard", "deluxe" => "room.deluxe", "family" => "room.family", "penthouse" => "room.penthouse"];
+$roomLabels = ["standard" => "Standard Room", "deluxe" => "Deluxe Suite", "family" => "Family Room", "penthouse" => "Penthouse"];
+$statusLabels = ["pending" => ["Pending", "admin.statusPending"], "confirmed" => ["Confirmed", "account.statusConfirmed"], "rejected" => ["Rejected", ""], "cancelled" => ["Cancelled", ""]];
 ?>
 <!DOCTYPE html>
 <html lang="en">
