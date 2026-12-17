@@ -49,7 +49,7 @@
                         <div class="dropdown-menu">
                             <a class="dropdown-item active" href="index.html" data-i18n="nav.home">Home</a>
                             <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-                            <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+                            <a class="dropdown-item" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
                             <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
                             <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
                         </div>
@@ -81,41 +81,59 @@
                 <h2 data-i18n="home.featuredRooms">Featured Rooms</h2>
             </div>
             <div class="grid grid-3">
-                <article class="card" style="text-align: center;">
-                    <span class="badge" data-i18n="home.badgePopular">Popular</span>
-                    <h3 style="margin-top: 10px;" data-i18n="room.standard">Standard Room</h3>
-                    <p class="price" data-i18n="home.standardPrice">$120 / night</p>
-                    <p class="text-muted" data-i18n="home.standardDesc">Queen bed, free Wi-Fi, desk, and city view for
-                        up to 2 guests.</p>
-                    <!-- <div class="row-actions" style="text-align: center;"> -->
-                    <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-                    <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
-                    <!-- </div> -->
+                <article class="card room-card">
+                    <div class="room-photo">
+                        <img src="images/room-standard.jpg" alt="Standard room with a queen bed and city view" loading="lazy">
+                        <span class="badge room-badge" data-i18n="home.badgePopular">Popular</span>
+                        <span class="room-guests" title="Guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>2</span>
+                    </div>
+                    <div class="room-body">
+                        <div class="room-head">
+                            <h3 data-i18n="room.standard">Standard Room</h3>
+                            <p class="price" data-i18n="home.standardPrice">$120 / night</p>
+                        </div>
+                        <p class="text-muted" data-i18n="home.standardDesc">Queen bed, free Wi-Fi, desk, and city view for up to 2 guests.</p>
+                        <div class="row-actions">
+                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="card" style="text-align: center;">
-                    <span class="badge" data-i18n="home.badgeSuite">Suite</span>
-                    <h3 style="margin-top: 10px;" data-i18n="room.deluxe">Deluxe Suite</h3>
-                    <p class="price" data-i18n="home.deluxePrice">$220 / night</p>
-                    <p class="text-muted" data-i18n="home.deluxeDesc">King bed, private lounge area, balcony, and
-                        breakfast included.</p>
-                    <!-- <div class="row-actions" style="text-align: center;"> -->
-                    <a href="checkout.html" class="btn btn-primary" style="text-align: center;"
-                        data-i18n="home.bookNow">Book Now</a>
-                    <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
-                    <!-- </div> -->
+                <article class="card room-card">
+                    <div class="room-photo">
+                        <img src="images/room-deluxe.jpg" alt="Deluxe suite with a king bed and lounge area" loading="lazy">
+                        <span class="badge room-badge" data-i18n="home.badgeSuite">Suite</span>
+                        <span class="room-guests" title="Guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>2</span>
+                    </div>
+                    <div class="room-body">
+                        <div class="room-head">
+                            <h3 data-i18n="room.deluxe">Deluxe Suite</h3>
+                            <p class="price" data-i18n="home.deluxePrice">$220 / night</p>
+                        </div>
+                        <p class="text-muted" data-i18n="home.deluxeDesc">King bed, private lounge area, balcony, and breakfast included.</p>
+                        <div class="row-actions">
+                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="card" style="text-align: center;">
-                    <span class="badge" data-i18n="home.badgeLuxury">Luxury</span>
-                    <h3 style="margin-top: 10px;" data-i18n="room.penthouse">Penthouse</h3>
-                    <p class="price" data-i18n="home.penthousePrice">$400 / night</p>
-                    <p class="text-muted" data-i18n="home.penthouseDesc">Top-floor panoramic suite, 2 bedrooms, terrace,
-                        and VIP check-in.</p>
-                    <!-- <div class="row-actions"> -->
-                    <a href="checkout.html" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-                    <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
-                    <!-- </div> -->
+                <article class="card room-card">
+                    <div class="room-photo">
+                        <img src="images/room-penthouse.jpg" alt="Penthouse suite with panoramic city windows" loading="lazy">
+                        <span class="badge room-badge" data-i18n="home.badgeLuxury">Luxury</span>
+                        <span class="room-guests" title="Guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>4</span>
+                    </div>
+                    <div class="room-body">
+                        <div class="room-head">
+                            <h3 data-i18n="room.penthouse">Penthouse</h3>
+                            <p class="price" data-i18n="home.penthousePrice">$400 / night</p>
+                        </div>
+                        <p class="text-muted" data-i18n="home.penthouseDesc">Top-floor panoramic suite, 2 bedrooms, terrace, and VIP check-in.</p>
+                        <div class="row-actions">
+                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                        </div>
+                    </div>
                 </article>
             </div>
             <div class="section-foot">

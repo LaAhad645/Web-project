@@ -208,3 +208,47 @@ document.addEventListener("click", function () {
     dropdowns[i].classList.remove("open");
   }
 });
+
+const checkoutForm = document.getElementById("checkout-form");
+
+if (checkoutForm) {
+  const stayIn = document.getElementById("stay-in");
+  const stayOut = document.getElementById("stay-out");
+  const roomChoice = document.getElementById("room-choice");
+  const sumRoom = document.getElementById("sum-room");
+  const sumNights = document.getElementById("sum-nights");
+  const sumRate = document.getElementById("sum-rate");
+  const sumTotal = document.getElementById("sum-total");
+
+  function updateSummary() {
+    const option = roomChoice.options[roomChoice.selectedIndex];
+    const price = option ? Number(option.getAttribute("data-price")) : 0;
+    sumRoom.textContent = option ? option.getAttribute("data-name") : "-";
+
+    if (stayIn.value) {
+      const nextDay = new Date(stayIn.value + "T00:00:00");
+      nextDay.setDate(nextDay.getDate() + 1);
+      stayOut.min = nextDay.toISOString().slice(0, 10);
+    }
+
+    let nights = 0;
+    if (stayIn.value && stayOut.value) {
+      nights = Math.round((new Date(stayOut.value + "T00:00:00") - new Date(stayIn.value + "T00:00:00")) / 86400000);
+    }
+
+    if (nights > 0) {
+      sumNights.textContent = nights + (nights === 1 ? " night" : " nights");
+      sumRate.textContent = "$" + price + " x " + nights;
+      sumTotal.textContent = "$" + (price * nights).toLocaleString("en-US");
+    } else {
+      sumNights.textContent = "-";
+      sumRate.textContent = "$" + price + " / night";
+      sumTotal.textContent = "-";
+    }
+  }
+
+  stayIn.addEventListener("change", updateSummary);
+  stayOut.addEventListener("change", updateSummary);
+  roomChoice.addEventListener("change", updateSummary);
+  updateSummary();
+}

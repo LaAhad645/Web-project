@@ -83,7 +83,7 @@ if (!$user) {
             <div class="dropdown-menu">
               <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-              <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+              <a class="dropdown-item" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
               <a class="dropdown-item active" href="account.php" data-i18n="nav.account">Account</a>
               <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
             </div>
@@ -155,20 +155,30 @@ if (!$user) {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>#1024</td>
-                <td data-i18n="room.deluxe">Deluxe Suite</td>
-                <td>Dec 12 - Dec 14</td>
-                <td><span class="badge" data-i18n="account.statusConfirmed">Confirmed</span></td>
-                <td><button type="button" class="btn" data-i18n="account.cancel">Cancel</button></td>
-              </tr>
-              <tr>
-                <td>#0981</td>
-                <td data-i18n="room.standard">Standard Room</td>
-                <td>Oct 03 - Oct 05</td>
-                <td><span class="badge" data-i18n="account.statusCompleted">Completed</span></td>
-                <td><a href="rooms.html" class="btn" data-i18n="account.rebook">Rebook</a></td>
-              </tr>
+              <?php if (count($myBookings) === 0) { ?>
+                <tr>
+                  <td colspan="5" class="text-muted">You have no bookings yet. <a href="checkout.php">Book a room</a></td>
+                </tr>
+              <?php } ?>
+              <?php foreach ($myBookings as $b) { $st = $statusLabels[$b["status"]] ?? [$b["status"], ""]; ?>
+                <tr>
+                  <td>#<?php echo (int) $b["id"]; ?></td>
+                  <td data-i18n="<?php echo $roomNames[$b["type"]] ?? ""; ?>"><?php echo htmlspecialchars($roomLabels[$b["type"]] ?? $b["type"]); ?></td>
+                  <td><?php echo date("M j", strtotime($b["check_in"])) . " - " . date("M j", strtotime($b["check_out"])); ?></td>
+                  <td><span class="badge"<?php echo $st[1] !== "" ? ' data-i18n="' . $st[1] . '"' : ""; ?>><?php echo $st[0]; ?></span></td>
+                  <td>
+                    <?php if ($b["status"] === "pending" || $b["status"] === "confirmed") { ?>
+                      <form method="post" action="account.php" onsubmit="return confirm('Cancel booking #<?php echo (int) $b["id"]; ?>?');">
+                        <input type="hidden" name="action" value="cancel_booking">
+                        <input type="hidden" name="booking_id" value="<?php echo (int) $b["id"]; ?>">
+                        <button type="submit" class="btn" data-i18n="account.cancel">Cancel</button>
+                      </form>
+                    <?php } else { ?>
+                      <span class="text-muted">-</span>
+                    <?php } ?>
+                  </td>
+                </tr>
+              <?php } ?>
             </tbody>
           </table>
         </div>

@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="dropdown-menu">
               <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
               <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-              <a class="dropdown-item" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+              <a class="dropdown-item" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
               <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
               <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
             </div>
