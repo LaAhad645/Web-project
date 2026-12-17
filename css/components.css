@@ -32,6 +32,10 @@
   display: block;
 }
 
+[data-theme="dark"] .brand img {
+  filter: invert(1);
+}
+
 .brand:hover {
   text-decoration: none;
   transform: scale(1.05);

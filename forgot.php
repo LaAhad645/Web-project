@@ -56,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body class="auth-page">
   <header class="navbar">
     <div class="navbar-inner">
-      <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img src="images/logo.webp" alt="Grand Hotel"></a>
+      <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img src="images/logo.svg" alt="Grand Hotel"></a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
           <li class="dropdown" data-dropdown>
