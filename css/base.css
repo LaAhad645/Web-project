@@ -86,13 +86,6 @@ body.auth-page::before {
     color: inherit;
   }
 
-  .container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 var(--space-md);
-  }
-
   .main-center {
     flex: 1;
     display: flex;

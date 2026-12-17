@@ -73,19 +73,16 @@ if (roomModal) {
   const modalType = document.getElementById("modal-room-type");
   const modalPrice = document.getElementById("modal-room-price");
   const modalDesc = document.getElementById("modal-room-desc");
+  const modalBook = document.getElementById("modal-book");
 
   openModalButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const translate = typeof window.t === "function" ? window.t : function (k) { return k; };
-      const titleKey = btn.getAttribute("data-title-key");
-      const typeKey = btn.getAttribute("data-type-key");
-      const priceKey = btn.getAttribute("data-price-key");
-      const descKey = btn.getAttribute("data-desc-key");
-
-      if (modalTitle) modalTitle.textContent = titleKey ? translate(titleKey) : (btn.getAttribute("data-title") || "Room Details");
-      if (modalType) modalType.textContent = typeKey ? translate(typeKey) : (btn.getAttribute("data-type") || "Room");
-      if (modalPrice) modalPrice.textContent = priceKey ? translate(priceKey) : (btn.getAttribute("data-price") || "");
-      if (modalDesc) modalDesc.textContent = descKey ? translate(descKey) : (btn.getAttribute("data-desc") || "");
+      modalTitle.textContent = translate(btn.getAttribute("data-title-key"));
+      modalType.textContent = translate(btn.getAttribute("data-type-key"));
+      modalPrice.textContent = btn.getAttribute("data-price") + " " + translate("rooms.perNight");
+      modalDesc.textContent = translate(btn.getAttribute("data-desc-key"));
+      modalBook.href = "checkout.php?room=" + btn.getAttribute("data-room");
       roomModal.classList.add("open");
     });
   });

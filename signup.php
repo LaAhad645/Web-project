@@ -34,66 +34,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
+
+$title = "Sign Up - Grand Hotel";
+$titleKey = "title.signup";
+$bodyClass = "auth-page";
+$curtain = "left";
+include "header.php";
 ?>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="title.signup">Sign Up - Grand Hotel</title>
-  <script>
-    try {
-      if (localStorage.getItem("theme") === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-      if (localStorage.getItem("lang") === "ar") {
-        document.documentElement.lang = "ar";
-        document.documentElement.dir = "rtl";
-      }
-    } catch (e) { }
-    if (location.search.indexOf("curtain=1") !== -1) {
-      document.documentElement.classList.add("curtain-start");
-    }
-  </script>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-</head>
-
-  <body class="auth-page">
-    <div class="curtain curtain--left" id="curtain" aria-hidden="true"></div>
-
-    <header class="navbar">
-      <div class=" navbar-inner">
-        <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img src="images/logo.svg" alt="Grand Hotel"></a>
-        <nav aria-label="Main navigation">
-          <ul class="nav-links">
-            <li class="dropdown" data-dropdown>
-              <button type="button" class="btn" data-dropdown-toggle>
-                <span data-i18n="nav.explore">Explore</span>
-                <span aria-hidden="true">&#9662;</span>
-              </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
-                <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-                <a class="dropdown-item" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
-                <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-                <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
-              </div>
-            </li>
-          </ul>
-        </nav>
-        <div class="nav-actions">
-          <button type="button" class="btn" id="lang-toggle">العربية</button>
-          <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
-          <a href="account.php" class="nav-pfp" style="margin-inline-end: 20px;" title="Account" aria-label="Account">
-            <img src="images/default-pfp.svg" alt="Profile">
-          </a>
-        </div>
-      </div>
-    </header>
-
     <main class="main-auth">
       <section class="card auth-card">
         <div class="auth-header">
@@ -124,9 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <div class="field">
             <label for="room-pref" data-i18n="signup.roomPrefLabel">Preferred Room Type</label>
             <select class="select" id="room-pref" name="SU_room">
-              <option value="standard" data-i18n="room.standard">Standard Room</option>
-              <option value="deluxe" data-i18n="room.deluxe">Deluxe Suite</option>
-              <option value="penthouse" data-i18n="room.penthouse">Penthouse</option>
+              <?php roomOptions(postText("SU_room")); ?>
             </select>
           </div>
 
@@ -153,12 +98,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </aside>
     </main>
 
-    <footer class="footer" data-i18n="footer.copy">
-      Grand Hotel &copy; 2026
-    </footer>
-
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
-  </body>
-
-</html>
+<?php include "footer.php"; ?>

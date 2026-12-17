@@ -1,69 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="title.home">Grand Hotel - Home</title>
-    <script>
-        try {
-            if (localStorage.getItem("theme") === "dark") {
-                document.documentElement.setAttribute("data-theme", "dark");
-            }
-            if (localStorage.getItem("lang") === "ar") {
-                document.documentElement.lang = "ar";
-                document.documentElement.dir = "rtl";
-            }
-        } catch (e) { }
-    </script>
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages/home.css?v=4">
-</head>
-
-<body>
-    <header class="navbar">
-        <div class=" navbar-inner">
-            <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img
-                    src="images/logo.svg" alt="Grand Hotel"></a>
-            <nav aria-label="Main navigation">
-                <ul class="nav-links">
-
-                    <li class="dropdown" data-dropdown>
-                        <button type="button" class="btn" data-dropdown-toggle>
-                            <span aria-hidden="true">&#9662;</span>
-                        </button>
-                        <div class="dropdown-menu">
-                            <a class="btn btn-primary" href="signup.php" data-i18n="nav.signup">Sign Up</a>
-                            <a class="btn btn-primary" href="login.php" data-i18n="nav.login">Log In</a>
-                            <button type="button" class="btn" id="lang-toggle">العربية</button>
-                            <button type="button" class="btn" id="theme-toggle">Dark
-                        </div>
-                    </li>
-                    <li class="dropdown" data-dropdown>
-                        <button type="button" class="btn" data-dropdown-toggle>
-                            <span data-i18n="nav.explore">Explore</span>
-                            <span aria-hidden="true">&#9662;</span>
-                        </button>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item active" href="index.html" data-i18n="nav.home">Home</a>
-                            <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-                            <a class="dropdown-item" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
-                            <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-                            <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
-                        </div>
-                    </li>
-
-                    <a href="account.php" class="nav-pfp" style="margin-inline-end: 20px;" title="Account"
-                        aria-label="Account">
-                        <img src="images/default-pfp.svg" alt="Profile">
-                    </a>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
+<?php
+$title = "Grand Hotel - Home";
+$titleKey = "title.home";
+$pageCss = "css/pages/home.css?v=4";
+include "header.php";
+?>
     <main class="page-main">
         <section class="hero">
             <span class="badge" data-i18n="home.badge">Open for 2026 Bookings</span>
@@ -72,7 +12,7 @@
                 Book your stay in minutes.
             </p>
             <div class="hero-actions">
-                <a href="rooms.html" class="btn btn-primary" data-i18n="home.browseRooms">Browse Rooms</a>
+                <a href="rooms.php" class="btn btn-primary" data-i18n="home.browseRooms">Browse Rooms</a>
             </div>
         </section>
 
@@ -94,8 +34,8 @@
                         </div>
                         <p class="text-muted" data-i18n="home.standardDesc">Queen bed, free Wi-Fi, desk, and city view for up to 2 guests.</p>
                         <div class="row-actions">
-                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                            <a href="checkout.php?room=standard" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.php" class="btn" data-i18n="home.details">Details</a>
                         </div>
                     </div>
                 </article>
@@ -112,8 +52,8 @@
                         </div>
                         <p class="text-muted" data-i18n="home.deluxeDesc">King bed, private lounge area, balcony, and breakfast included.</p>
                         <div class="row-actions">
-                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                            <a href="checkout.php?room=deluxe" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.php" class="btn" data-i18n="home.details">Details</a>
                         </div>
                     </div>
                 </article>
@@ -130,14 +70,14 @@
                         </div>
                         <p class="text-muted" data-i18n="home.penthouseDesc">Top-floor panoramic suite, 2 bedrooms, terrace, and VIP check-in.</p>
                         <div class="row-actions">
-                            <a href="checkout.php" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
-                            <a href="rooms.html" class="btn" data-i18n="home.details">Details</a>
+                            <a href="checkout.php?room=penthouse" class="btn btn-primary" data-i18n="home.bookNow">Book Now</a>
+                            <a href="rooms.php" class="btn" data-i18n="home.details">Details</a>
                         </div>
                     </div>
                 </article>
             </div>
             <div class="section-foot">
-                <a href="rooms.html" class="btn" data-i18n="home.viewAllRooms">View All Rooms</a>
+                <a href="rooms.php" class="btn" data-i18n="home.viewAllRooms">View All Rooms</a>
             </div>
         </section>
 
@@ -171,12 +111,4 @@
         </section>
     </main>
 
-    <footer class="footer" data-i18n="footer.copy">
-        Grand Hotel &copy; 2026
-    </footer>
-
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js"></script>
-</body>
-
-</html>
+<?php include "footer.php"; ?>

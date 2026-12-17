@@ -1,18 +1,11 @@
 <?php
 require "auth.php";
 
-$typeNames = [
-    "standard"  => "Standard Room",
-    "deluxe"    => "Deluxe Suite",
-    "family"    => "Family Room",
-    "penthouse" => "Penthouse",
-];
-
-$roomTypes = [];
+$prices = [];
 $result = mysqli_query($conn, "SELECT type, MIN(price) AS price FROM rooms GROUP BY type ORDER BY MIN(price)");
 while ($row = mysqli_fetch_assoc($result)) {
-    if (isset($typeNames[$row["type"]])) {
-        $roomTypes[$row["type"]] = (int) $row["price"];
+    if (isset($roomTypes[$row["type"]])) {
+        $prices[$row["type"]] = (int) $row["price"];
     }
 }
 
@@ -26,7 +19,8 @@ if ($loggedIn) {
     mysqli_stmt_bind_param($stmt, "i", $_SESSION["user_id"]);
     mysqli_stmt_execute($stmt);
     $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    $form["room_type"] = isset($roomTypes[$user["room_pref"]]) ? $user["room_pref"] : "";
+    $wanted = isset($_GET["room"]) ? (string) $_GET["room"] : $user["room_pref"];
+    $form["room_type"] = isset($prices[$wanted]) ? $wanted : "";
 }
 
 if ($loggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
@@ -38,7 +32,7 @@ if ($loggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
     $in  = DateTime::createFromFormat("Y-m-d", $form["check_in"]);
     $out = DateTime::createFromFormat("Y-m-d", $form["check_out"]);
 
-    if (!isset($roomTypes[$form["room_type"]])) {
+    if (!isset($prices[$form["room_type"]])) {
         $message = "Please choose a room type from the list.";
     } elseif (!$in || $in->format("Y-m-d") !== $form["check_in"] || !$out || $out->format("Y-m-d") !== $form["check_out"]) {
         $message = "Please choose your check-in and check-out dates.";
@@ -62,7 +56,7 @@ if ($loggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
         $room = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
         if (!$room) {
-            $message = "Sorry, no " . $typeNames[$form["room_type"]] . " is free for those dates. Try other dates or another room type.";
+            $message = "Sorry, no " . $roomTypes[$form["room_type"]][0] . " is free for those dates. Try other dates or another room type.";
         } else {
             $status = "pending";
             $stmt = mysqli_prepare($conn, "INSERT INTO bookings (user_id, room_id, check_in, check_out, status) VALUES (?, ?, ?, ?, ?)");
@@ -82,70 +76,18 @@ if ($loggedIn && isset($_GET["booked"]) && ctype_digit((string) $_GET["booked"])
     mysqli_stmt_execute($stmt);
     $booked = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 }
+
+$title = "Checkout - Grand Hotel";
+$titleKey = "title.checkout";
+include "header.php";
 ?>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="title.checkout">Checkout - Grand Hotel</title>
-    <script>
-        try {
-            if (localStorage.getItem("theme") === "dark") {
-                document.documentElement.setAttribute("data-theme", "dark");
-            }
-            if (localStorage.getItem("lang") === "ar") {
-                document.documentElement.lang = "ar";
-                document.documentElement.dir = "rtl";
-            }
-        } catch (e) { }
-    </script>
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-</head>
-
-<body>
-    <header class="navbar">
-        <div class=" navbar-inner">
-            <a class="brand" style="margin-inline-start: 20px;" href="index.html" aria-label="Grand Hotel"><img
-                    src="images/logo.svg" alt="Grand Hotel"></a>
-            <nav aria-label="Main navigation">
-                <ul class="nav-links">
-                    <li class="dropdown" data-dropdown>
-                        <button type="button" class="btn" data-dropdown-toggle>
-                            <span data-i18n="nav.explore">Explore</span>
-                            <span aria-hidden="true">&#9662;</span>
-                        </button>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item" href="index.html" data-i18n="nav.home">Home</a>
-                            <a class="dropdown-item" href="rooms.html" data-i18n="nav.rooms">Rooms</a>
-                            <a class="dropdown-item active" href="checkout.php" data-i18n="nav.checkout">Checkout</a>
-                            <a class="dropdown-item" href="account.php" data-i18n="nav.account">Account</a>
-                            <a class="dropdown-item" href="admin.php" data-i18n="nav.admin">Admin</a>
-                        </div>
-                    </li>
-                </ul>
-            </nav>
-            <div class="nav-actions">
-                <button type="button" class="btn" id="lang-toggle">العربية</button>
-                <button type="button" class="btn" id="theme-toggle">Dark Mode</button>
-                <a href="account.php" class="nav-pfp" style="margin-inline-end: 20px;" title="Account"
-                    aria-label="Account">
-                    <img src="images/default-pfp.svg" alt="Profile">
-                </a>
-            </div>
-        </div>
-    </header>
-
     <main class="page-main">
         <div>
             <h1 data-i18n="checkout.title" style="text-align: center;">Checkout</h1>
             <p class="text-muted" data-i18n="checkout.subtitle" style="text-align:center;">Complete your reservation
                 details below.</p>
         </div>
-        <a href="rooms.html" class="btn" data-i18n="checkout.backToRooms">Back to Rooms</a>
+        <a href="rooms.php" class="btn" data-i18n="checkout.backToRooms">Back to Rooms</a>
 
         <div class="grid grid-2" style="padding: 30px;">
             <section class="card shape-arch">
@@ -169,7 +111,7 @@ if ($loggedIn && isset($_GET["booked"]) && ctype_digit((string) $_GET["booked"])
                         <table class="table">
                             <tbody>
                                 <tr><th>Booking</th><td>#<?php echo (int) $booked["id"]; ?></td></tr>
-                                <tr><th data-i18n="checkout.rowRoom">Room</th><td><?php echo htmlspecialchars($typeNames[$booked["type"]] ?? $booked["type"]); ?></td></tr>
+                                <tr><th data-i18n="checkout.rowRoom">Room</th><td><?php echo h($roomTypes[$booked["type"]][0] ?? $booked["type"]); ?></td></tr>
                                 <tr><th data-i18n="account.colDates">Dates</th><td><?php echo date("M j", strtotime($booked["check_in"])) . " - " . date("M j, Y", strtotime($booked["check_out"])); ?></td></tr>
                                 <tr><th data-i18n="checkout.rowTotal">Total</th><td><strong>$<?php echo number_format($bookedNights * (int) $booked["price"]); ?></strong></td></tr>
                                 <tr><th data-i18n="account.colStatus">Status</th><td><span class="badge" data-i18n="admin.statusPending">Pending</span></td></tr>
@@ -204,8 +146,8 @@ if ($loggedIn && isset($_GET["booked"]) && ctype_digit((string) $_GET["booked"])
                         <div class="field">
                             <label for="room-choice" data-i18n="checkout.roomSelection">Room Selection</label>
                             <select class="select" id="room-choice" name="room_type" required>
-                                <?php foreach ($roomTypes as $type => $price) { ?>
-                                    <option value="<?php echo $type; ?>" data-name="<?php echo $typeNames[$type]; ?>" data-price="<?php echo $price; ?>"<?php echo $form["room_type"] === $type ? " selected" : ""; ?>><?php echo $typeNames[$type] . " ($" . $price . " / night)"; ?></option>
+                                <?php foreach ($prices as $type => $price) { ?>
+                                    <option value="<?php echo $type; ?>" data-name="<?php echo $roomTypes[$type][0]; ?>" data-price="<?php echo $price; ?>"<?php echo $form["room_type"] === $type ? " selected" : ""; ?>><?php echo $roomTypes[$type][0] . " ($" . $price . " / night)"; ?></option>
                                 <?php } ?>
                             </select>
                         </div>
@@ -262,12 +204,4 @@ if ($loggedIn && isset($_GET["booked"]) && ctype_digit((string) $_GET["booked"])
         </div>
     </main>
 
-    <footer class="footer" data-i18n="footer.copy">
-        Grand Hotel &copy; 2026
-    </footer>
-
-    <script src="js/i18n.js"></script>
-    <script src="js/main.js?v=2"></script>
-</body>
-
-</html>
+<?php include "footer.php"; ?>

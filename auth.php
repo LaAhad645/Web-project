@@ -1,6 +1,41 @@
 <?php
 session_start();
-require_once "db.php";
+
+$conn = mysqli_connect("localhost", "root", "", "hoteldb");
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
+
+$roomTypes = [
+    "standard"  => ["Standard Room", "room.standard"],
+    "deluxe"    => ["Deluxe Suite", "room.deluxe"],
+    "family"    => ["Family Room", "room.family"],
+    "penthouse" => ["Penthouse", "room.penthouse"],
+];
+$bookingStatuses = [
+    "pending"   => ["Pending", "admin.statusPending"],
+    "confirmed" => ["Confirmed", "account.statusConfirmed"],
+    "rejected"  => ["Rejected", ""],
+    "cancelled" => ["Cancelled", ""],
+];
+
+function h($text)
+{
+    return htmlspecialchars((string) $text);
+}
+
+function i18nAttr($key)
+{
+    return $key === "" ? "" : ' data-i18n="' . $key . '"';
+}
+
+function roomOptions($selected)
+{
+    global $roomTypes;
+    foreach ($roomTypes as $value => $label) {
+        echo '<option value="' . $value . '"' . ($value === $selected ? " selected" : "") . i18nAttr($label[1]) . ">" . $label[0] . "</option>";
+    }
+}
 
 function loginUser($conn, $user, $remember)
 {
@@ -77,11 +112,10 @@ function postText($key, $trim = true)
     return $trim ? trim($_POST[$key]) : $_POST[$key];
 }
 
-$allowedRooms = ["standard", "deluxe", "penthouse"];
 
 function checkProfile($name, $email, $room)
 {
-    global $allowedRooms;
+    global $roomTypes;
 
     if ($name === "" || $email === "" || $room === "") {
         return "Please fill in all the fields.";
@@ -92,7 +126,7 @@ function checkProfile($name, $email, $room)
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
         return "Please enter a valid email address.";
     }
-    if (!in_array($room, $allowedRooms, true)) {
+    if (!isset($roomTypes[$room])) {
         return "Please choose a room type from the list.";
     }
     return "";
