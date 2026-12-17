@@ -125,7 +125,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
               <input type="checkbox" name="remember">
               <span data-i18n="login.remember">Remember me</span>
             </label>
-            <a href="#" class="text-muted" data-i18n="login.forgot">Forgot password?</a>
+            <a href="forgot.php" class="text-muted" data-i18n="login.forgot">Forgot password?</a>
           </div>
 
           <div class="auth-actions">
