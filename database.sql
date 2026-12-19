@@ -41,3 +41,6 @@ INSERT IGNORE INTO rooms (number, type, price, capacity, status) VALUES
     ('301', 'family', 260, 4, 'available'),
     ('302', 'family', 260, 4, 'available'),
     ('501', 'penthouse', 400, 4, 'available');
+
+INSERT IGNORE INTO users (name, email, password, room_pref, role) VALUES
+    ('Admin', 'admin@gmail.com', '$2y$12$2U5MV/abLA2PFKbzVXAZJuAnC37oJgqR1HK1yWisbqsPO/F2WeqVe', 'standard', 'admin');
