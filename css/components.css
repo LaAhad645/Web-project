@@ -790,3 +790,41 @@ select {
 .admin-empty {
   padding: var(--space-md) 0;
 }
+
+.password-wrap {
+  position: relative;
+  display: block;
+}
+
+.password-wrap .input {
+  padding-inline-end: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+  outline: none;
+}
+
+input[type="date"] {
+  cursor: pointer;
+}

@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
         exit;
     } else {
-        $message = "Wrong email or password.";
+        $message = "msg.wrongLogin";
     }
 }
 
@@ -80,7 +80,7 @@ include "header.php";
         </form>
 
         <?php if ($message !== "") { ?>
-          <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+          <?php notice($message); ?>
         <?php } ?>
       </section>
     </main>

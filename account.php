@@ -35,9 +35,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $saved = true;
         } catch (mysqli_sql_exception $e) {
             if ($e->getCode() == 1062) {
-                $message = "Another account already uses this email.";
+                $message = "msg.emailTaken";
             } else {
-                $message = "Something went wrong. Please try again.";
+                $message = "msg.error";
             }
         }
     }
@@ -98,7 +98,7 @@ include "header.php";
           <div class="notice show" data-i18n="account.savedNotice">Profile changes saved.</div>
         <?php } ?>
         <?php if ($message !== "") { ?>
-          <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+          <?php notice($message); ?>
         <?php } ?>
       </section>
 

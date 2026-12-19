@@ -38,7 +38,7 @@ $currentPage = basename($_SERVER["SCRIPT_NAME"]);
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=4">
   <?php if (isset($pageCss)) { ?>
     <link rel="stylesheet" href="<?php echo $pageCss; ?>">
   <?php } ?>

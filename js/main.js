@@ -210,12 +210,6 @@ if (checkoutForm) {
     const price = option ? Number(option.getAttribute("data-price")) : 0;
     sumRoom.textContent = option ? option.getAttribute("data-name") : "-";
 
-    if (stayIn.value) {
-      const nextDay = new Date(stayIn.value + "T00:00:00");
-      nextDay.setDate(nextDay.getDate() + 1);
-      stayOut.min = nextDay.toISOString().slice(0, 10);
-    }
-
     let nights = 0;
     if (stayIn.value && stayOut.value) {
       nights = Math.round((new Date(stayOut.value + "T00:00:00") - new Date(stayIn.value + "T00:00:00")) / 86400000);
@@ -237,3 +231,81 @@ if (checkoutForm) {
   roomChoice.addEventListener("change", updateSummary);
   updateSummary();
 }
+
+const eyeIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeOffIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17.4 17.4 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
+document.querySelectorAll('input[type="password"]').forEach(function (input) {
+  const wrap = document.createElement("span");
+  wrap.className = "password-wrap";
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "password-toggle";
+  wrap.appendChild(toggle);
+
+  function update() {
+    const shown = input.type === "text";
+    const translate = typeof window.t === "function" ? window.t : function (k) { return k; };
+    toggle.innerHTML = shown ? eyeOffIcon : eyeIcon;
+    toggle.setAttribute("aria-label", translate(shown ? "form.hidePassword" : "form.showPassword"));
+    toggle.title = toggle.getAttribute("aria-label");
+    toggle.setAttribute("aria-pressed", shown ? "true" : "false");
+  }
+
+  toggle.addEventListener("click", function () {
+    input.type = input.type === "password" ? "text" : "password";
+    update();
+    input.focus();
+  });
+
+  update();
+  const langButton = document.getElementById("lang-toggle");
+  if (langButton) langButton.addEventListener("click", update);
+});
+
+function toDateText(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+
+const todayText = toDateText(new Date());
+
+document.querySelectorAll('input[type="date"]').forEach(function (input) {
+  if (!input.min || input.min < todayText) input.min = todayText;
+
+  function openCalendar() {
+    try {
+      input.showPicker();
+    } catch (e) { }
+  }
+
+  input.addEventListener("click", openCalendar);
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Tab") return;
+    event.preventDefault();
+    if (event.key === "Enter" || event.key === " ") openCalendar();
+  });
+  input.addEventListener("paste", function (event) {
+    event.preventDefault();
+  });
+  input.addEventListener("change", function () {
+    if (input.value && input.value < input.min) input.value = "";
+  });
+
+  const start = document.getElementById(input.getAttribute("data-after"));
+  if (start) {
+    function followStart() {
+      const nextDay = new Date((start.value || todayText) + "T00:00:00");
+      nextDay.setDate(nextDay.getDate() + 1);
+      input.min = toDateText(nextDay);
+      if (input.value && input.value < input.min) {
+        input.value = "";
+        input.dispatchEvent(new Event("change"));
+      }
+    }
+    start.addEventListener("change", followStart);
+    followStart();
+  }
+});

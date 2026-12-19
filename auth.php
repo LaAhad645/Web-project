@@ -29,6 +29,16 @@ function i18nAttr($key)
     return $key === "" ? "" : ' data-i18n="' . $key . '"';
 }
 
+function notice($message, $class = "notice show")
+{
+    if ($message === "" || $message === null) {
+        return;
+    }
+    $key = is_array($message) ? $message[0] : $message;
+    $vars = is_array($message) ? $message[1] : [];
+    echo '<div class="' . $class . '" data-i18n="' . h($key) . '"' . ($vars ? ' data-i18n-vars="' . h(json_encode($vars)) . '"' : "") . '></div>';
+}
+
 function roomOptions($selected)
 {
     global $roomTypes;
@@ -118,16 +128,16 @@ function checkProfile($name, $email, $room)
     global $roomTypes;
 
     if ($name === "" || $email === "" || $room === "") {
-        return "Please fill in all the fields.";
+        return "msg.fillAll";
     }
     if (strlen($name) > 100) {
-        return "Your name is too long (100 characters at most).";
+        return "msg.nameTooLong";
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
-        return "Please enter a valid email address.";
+        return "msg.badEmail";
     }
     if (!isset($roomTypes[$room])) {
-        return "Please choose a room type from the list.";
+        return "msg.badRoom";
     }
     return "";
 }

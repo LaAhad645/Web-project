@@ -56,13 +56,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $status   = postText("status");
 
         if (!isset($roomTypes[$type]) || !isset($roomStatuses[$status])) {
-            finish("rooms", "error", "Please choose a room type and status from the list.");
+            finish("rooms", "error", "msg.badTypeStatus");
         }
         if (!ctype_digit($price) || (int) $price < 1 || (int) $price > 100000) {
-            finish("rooms", "error", "The price must be a whole number between 1 and 100000.");
+            finish("rooms", "error", "msg.badPrice");
         }
         if (!ctype_digit($capacity) || (int) $capacity < 1 || (int) $capacity > 20) {
-            finish("rooms", "error", "The capacity must be a whole number between 1 and 20.");
+            finish("rooms", "error", "msg.badCapacity");
         }
 
         $price    = (int) $price;
@@ -72,9 +72,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         mysqli_stmt_execute($stmt);
 
         if (mysqli_stmt_affected_rows($stmt) === 0) {
-            finish("rooms", "info", "Nothing changed.");
+            finish("rooms", "info", "msg.nothingChanged");
         }
-        finish("rooms", "success", "Room saved.");
+        finish("rooms", "success", "msg.roomSaved");
     }
 
     if ($action === "add_booking") {
@@ -85,23 +85,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $status   = postText("status");
 
         if (!in_array($status, ["pending", "confirmed"], true)) {
-            finish("bookings", "error", "Please choose Pending or Confirmed.");
+            finish("bookings", "error", "msg.badBookingStatus");
         }
         if (!validDate($checkIn) || !validDate($checkOut)) {
-            finish("bookings", "error", "Please enter a check-in and a check-out date.");
+            finish("bookings", "error", "msg.chooseDates");
         }
         if ($checkIn < date("Y-m-d")) {
-            finish("bookings", "error", "The check-in date cannot be in the past.");
+            finish("bookings", "error", "msg.pastCheckIn");
         }
         if ($checkOut <= $checkIn) {
-            finish("bookings", "error", "The check-out date must be after the check-in date.");
+            finish("bookings", "error", "msg.checkoutOrder");
         }
 
         $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "i", $userId);
         mysqli_stmt_execute($stmt);
         if (!mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))) {
-            finish("bookings", "error", "Please choose a customer from the list.");
+            finish("bookings", "error", "msg.badCustomer");
         }
 
         $stmt = mysqli_prepare($conn, "SELECT number, status FROM rooms WHERE id = ?");
@@ -109,10 +109,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         mysqli_stmt_execute($stmt);
         $room = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         if (!$room) {
-            finish("bookings", "error", "Please choose a room from the list.");
+            finish("bookings", "error", "msg.badRoomNumber");
         }
         if ($room["status"] !== "available") {
-            finish("bookings", "error", "Room " . $room["number"] . " is marked as " . strtolower($roomStatuses[$room["status"]][0]) . ", so it cannot be booked.");
+            finish("bookings", "error", ["msg.roomBlocked", ["number" => $room["number"], "status" => $room["status"] === "taken" ? "msg.statusTaken" : "msg.statusOutOfService"]]);
         }
 
         $stmt = mysqli_prepare($conn, "SELECT id FROM bookings WHERE room_id = ? AND status IN ('pending', 'confirmed') AND check_in < ? AND check_out > ?");
@@ -120,49 +120,49 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         mysqli_stmt_execute($stmt);
         $clash = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         if ($clash) {
-            finish("bookings", "error", "Room " . $room["number"] . " is already booked for some of those dates (booking #" . $clash["id"] . ").");
+            finish("bookings", "error", ["msg.roomClash", ["number" => $room["number"], "id" => (int) $clash["id"]]]);
         }
 
         $stmt = mysqli_prepare($conn, "INSERT INTO bookings (user_id, room_id, check_in, check_out, status) VALUES (?, ?, ?, ?, ?)");
         mysqli_stmt_bind_param($stmt, "iisss", $userId, $roomId, $checkIn, $checkOut, $status);
         mysqli_stmt_execute($stmt);
-        finish("bookings", "success", "Booking #" . mysqli_insert_id($conn) . " added to room " . $room["number"] . ".");
+        finish("bookings", "success", ["msg.bookingAdded", ["id" => mysqli_insert_id($conn), "number" => $room["number"]]]);
     }
 
     if ($action === "approve_booking" || $action === "reject_booking") {
         $bookingId = (int) postText("booking_id");
         if (bookingStatusOf($conn, $bookingId) !== "pending") {
-            finish("bookings", "error", "Only pending bookings can be approved or rejected.");
+            finish("bookings", "error", "msg.onlyPending");
         }
         $approve = $action === "approve_booking";
         setBookingStatus($conn, $bookingId, $approve ? "confirmed" : "rejected");
-        finish("bookings", "success", "Booking #" . $bookingId . ($approve ? " approved." : " rejected."));
+        finish("bookings", "success", [$approve ? "msg.bookingApproved" : "msg.bookingRejected", ["id" => $bookingId]]);
     }
 
     if ($action === "cancel_booking") {
         $bookingId = (int) postText("booking_id");
         if (!in_array(bookingStatusOf($conn, $bookingId), ["pending", "confirmed"], true)) {
-            finish("bookings", "error", "Only pending or confirmed bookings can be cancelled.");
+            finish("bookings", "error", "msg.onlyActive");
         }
         setBookingStatus($conn, $bookingId, "cancelled");
-        finish("bookings", "success", "Booking #" . $bookingId . " cancelled. The customer was removed from the room.");
+        finish("bookings", "success", ["msg.bookingCancelled", ["id" => $bookingId]]);
     }
 
     if ($action === "delete_user") {
         $userId = (int) postText("user_id");
         if ($userId === (int) $_SESSION["user_id"]) {
-            finish("users", "error", "You cannot delete your own account.");
+            finish("users", "error", "msg.cantDeleteSelf");
         }
         $stmt = mysqli_prepare($conn, "DELETE FROM users WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "i", $userId);
         mysqli_stmt_execute($stmt);
         if (mysqli_stmt_affected_rows($stmt) === 0) {
-            finish("users", "error", "That user no longer exists.");
+            finish("users", "error", "msg.userGone");
         }
-        finish("users", "success", "User deleted, along with their bookings.");
+        finish("users", "success", "msg.userDeleted");
     }
 
-    finish("overview", "error", "Unknown action.");
+    finish("overview", "error", "msg.unknownAction");
 }
 
 $tabs = ["overview", "rooms", "bookings", "users"];
@@ -223,7 +223,7 @@ include "header.php";
     </div>
 
     <?php if ($flash) { ?>
-      <div class="admin-flash admin-flash--<?php echo h($flash["type"]); ?>"><?php echo h($flash["text"]); ?></div>
+      <?php notice($flash["text"], "admin-flash admin-flash--" . h($flash["type"])); ?>
     <?php } ?>
 
     <section class="tab-panel<?php echo $tab === "overview" ? " active" : ""; ?>" data-panel="overview" style="padding: 30px;">
@@ -366,7 +366,7 @@ include "header.php";
             </div>
             <div class="field">
               <label for="add-out">Check-out</label>
-              <input class="input" type="date" id="add-out" name="check_out" min="<?php echo date("Y-m-d"); ?>" required>
+              <input class="input" type="date" id="add-out" data-after="add-in" name="check_out" min="<?php echo date("Y-m-d"); ?>" required>
             </div>
             <div class="field">
               <label for="add-status">Status</label>

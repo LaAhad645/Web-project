@@ -33,15 +33,15 @@ if ($loggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
     $out = DateTime::createFromFormat("Y-m-d", $form["check_out"]);
 
     if (!isset($prices[$form["room_type"]])) {
-        $message = "Please choose a room type from the list.";
+        $message = "msg.badRoom";
     } elseif (!$in || $in->format("Y-m-d") !== $form["check_in"] || !$out || $out->format("Y-m-d") !== $form["check_out"]) {
-        $message = "Please choose your check-in and check-out dates.";
+        $message = "msg.chooseDates";
     } elseif ($form["check_in"] < date("Y-m-d")) {
-        $message = "The check-in date cannot be in the past.";
+        $message = "msg.pastCheckIn";
     } elseif ($form["check_out"] <= $form["check_in"]) {
-        $message = "The check-out date must be after the check-in date.";
+        $message = "msg.checkoutOrder";
     } elseif ($in->diff($out)->days > 30) {
-        $message = "Stays can be at most 30 nights.";
+        $message = "msg.maxNights";
     } else {
         $stmt = mysqli_prepare($conn, "SELECT r.id FROM rooms r
             WHERE r.type = ? AND r.status = 'available'
@@ -56,7 +56,7 @@ if ($loggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
         $room = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
         if (!$room) {
-            $message = "Sorry, no " . $roomTypes[$form["room_type"]][0] . " is free for those dates. Try other dates or another room type.";
+            $message = ["msg.noRoomFree", ["room" => $roomTypes[$form["room_type"]][1]]];
         } else {
             $status = "pending";
             $stmt = mysqli_prepare($conn, "INSERT INTO bookings (user_id, room_id, check_in, check_out, status) VALUES (?, ?, ?, ?, ?)");
@@ -139,7 +139,7 @@ include "header.php";
                             </div>
                             <div class="field">
                                 <label for="stay-out" data-i18n="home.checkout">Check-out</label>
-                                <input class="input" id="stay-out" name="check_out" type="date" min="<?php echo date("Y-m-d"); ?>" value="<?php echo htmlspecialchars($form["check_out"]); ?>" required>
+                                <input class="input" id="stay-out" data-after="stay-in" name="check_out" type="date" min="<?php echo date("Y-m-d"); ?>" value="<?php echo htmlspecialchars($form["check_out"]); ?>" required>
                             </div>
                         </div>
 
@@ -165,7 +165,7 @@ include "header.php";
                     </form>
 
                     <?php if ($message !== "") { ?>
-                        <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+                        <?php notice($message); ?>
                     <?php } ?>
                 <?php } ?>
             </section>

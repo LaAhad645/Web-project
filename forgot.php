@@ -17,16 +17,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if ($email === "" || $newPassword === "") {
-        $message = "Please enter your email and a new password.";
+        $message = "msg.forgotFill";
     } elseif (!$user) {
-        $message = "No account found with this email. Check the spelling or sign up for a new account.";
+        $message = "msg.noAccount";
     } else {
         $hash = password_hash($newPassword, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare($conn, "UPDATE users SET password = ?, remember_token = NULL WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "si", $hash, $user["id"]);
         mysqli_stmt_execute($stmt);
         $success = true;
-        $message = "Your password has been changed. You can now log in with your new password.";
+        $message = "msg.passwordChanged";
     }
 }
 
@@ -70,8 +70,8 @@ include "header.php";
       </form>
 
       <?php if ($message !== "") { ?>
-        <div class="notice show"><?php echo htmlspecialchars($message); ?>
-          <?php if ($success) { ?> <a href="login.php"><strong>Log In</strong></a><?php } ?>
+        <div class="notice show"><span data-i18n="<?php echo $message; ?>"></span>
+          <?php if ($success) { ?> <a href="login.php"><strong data-i18n="nav.login">Log In</strong></a><?php } ?>
         </div>
       <?php } ?>
     </section>

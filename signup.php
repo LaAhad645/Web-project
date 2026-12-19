@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $message = checkProfile($name, $email, $room);
     if ($message === "" && $password === "") {
-        $message = "Please fill in all the fields.";
+        $message = "msg.fillAll";
     }
 
     if ($message === "") {
@@ -27,9 +27,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
         } catch (mysqli_sql_exception $e) {
             if ($e->getCode() == 1062) {
-                $message = "An account with this email already exists.";
+                $message = "msg.accountExists";
             } else {
-                $message = "Something went wrong. Please try again.";
+                $message = "msg.error";
             }
         }
     }
@@ -84,7 +84,7 @@ include "header.php";
         </form>
 
         <?php if ($message !== "") { ?>
-          <div class="notice show"><?php echo htmlspecialchars($message); ?></div>
+          <?php notice($message); ?>
         <?php } ?>
       </section>
 
